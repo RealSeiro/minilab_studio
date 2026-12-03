@@ -1,0 +1,330 @@
+{
+  "summary": [
+    {
+      "method": "Gemini 4 (gemini-4-hydrogen)",
+      "status": "SKIPPED (GEMINI_API_KEY not set)",
+      "n_seeds": 0,
+      "final_rmse_mean": NaN,
+      "final_regret_mean": NaN,
+      "drift_rmse_mean": NaN,
+      "in_silico_rehearsals_mean": NaN,
+      "spectrum_rmse_mean": NaN,
+      "process_rmse_mean": NaN,
+      "image_rmse_mean": NaN,
+      "t0_boundary_error_mean": NaN
+    },
+    {
+      "method": "Deterministic BO (Synthetic)",
+      "status": "executed",
+      "n_seeds": 3,
+      "final_rmse_mean": 0.07984028853015075,
+      "final_regret_mean": 0.0014293231206750079,
+      "drift_rmse_mean": 0.05564406819028389,
+      "in_silico_rehearsals_mean": 0.0,
+      "spectrum_rmse_mean": 0.10465555376080295,
+      "process_rmse_mean": 0.09904595861815609,
+      "image_rmse_mean": 0.08213862036697742,
+      "t0_boundary_error_mean": 0.03338
+    },
+    {
+      "method": "Local Scientist (Synthetic)",
+      "status": "executed",
+      "n_seeds": 3,
+      "final_rmse_mean": 0.07982643354235615,
+      "final_regret_mean": 0.0014328986666664416,
+      "drift_rmse_mean": 0.05564406819028389,
+      "in_silico_rehearsals_mean": 780.0,
+      "spectrum_rmse_mean": 0.10465555376080295,
+      "process_rmse_mean": 0.09904595861815609,
+      "image_rmse_mean": 0.08213862036697742,
+      "t0_boundary_error_mean": 0.03338
+    },
+    {
+      "method": "Local Scientist (Real Nature 2021)",
+      "status": "executed",
+      "n_seeds": 3,
+      "final_rmse_mean": 0.33108007529797084,
+      "final_regret_mean": 0.4266224888990366,
+      "drift_rmse_mean": 0.05564406819028387,
+      "in_silico_rehearsals_mean": 780.0,
+      "spectrum_rmse_mean": 0.07991491571592177,
+      "process_rmse_mean": 0.17844099575122405,
+      "image_rmse_mean": 0.06979508386076792,
+      "t0_boundary_error_mean": 0.020059999999999998
+    }
+  ],
+  "details": {
+    "Deterministic BO (Synthetic)": {
+      "summaries": [
+        {
+          "seed": 42,
+          "scenario": "hill_and_interaction",
+          "y_opt": 6.4267491856153836,
+          "final_test_rmse": 0.0909504138703967,
+          "final_base_rmse": 0.47947955963775263,
+          "final_simple_regret": 6.169664356292515e-06,
+          "drift_rmse": 0.0586780936600941,
+          "true_edits": [
+            "hill_x1",
+            "interaction_x1_x2"
+          ],
+          "final_active_edits": [
+            "hill_x1"
+          ],
+          "exact_mechanism_recovery": false,
+          "both_true_discovered": false,
+          "n_revisions": 1,
+          "n_alarms": 1,
+          "n_confirmed": 1,
+          "n_dismissed": 0,
+          "first_revision_session": 13,
+          "discovery_session_hill": 13,
+          "discovery_session_interaction": null,
+          "total_experiments": 72
+        },
+        {
+          "seed": 43,
+          "scenario": "hill_and_interaction",
+          "y_opt": 6.4267491856153836,
+          "final_test_rmse": 0.07649694876014396,
+          "final_base_rmse": 0.3529716368384877,
+          "final_simple_regret": 6.382260540505058e-06,
+          "drift_rmse": 0.048811928523617626,
+          "true_edits": [
+            "hill_x1",
+            "interaction_x1_x2"
+          ],
+          "final_active_edits": [
+            "hill_x1"
+          ],
+          "exact_mechanism_recovery": false,
+          "both_true_discovered": false,
+          "n_revisions": 1,
+          "n_alarms": 1,
+          "n_confirmed": 1,
+          "n_dismissed": 0,
+          "first_revision_session": 9,
+          "discovery_session_hill": 9,
+          "discovery_session_interaction": null,
+          "total_experiments": 72
+        },
+        {
+          "seed": 44,
+          "scenario": "hill_and_interaction",
+          "y_opt": 6.4267491856153836,
+          "final_test_rmse": 0.07207350295991158,
+          "final_base_rmse": 0.4169573457628644,
+          "final_simple_regret": 0.004275417437128226,
+          "drift_rmse": 0.05944218238713993,
+          "true_edits": [
+            "hill_x1",
+            "interaction_x1_x2"
+          ],
+          "final_active_edits": [
+            "hill_x1"
+          ],
+          "exact_mechanism_recovery": false,
+          "both_true_discovered": false,
+          "n_revisions": 1,
+          "n_alarms": 1,
+          "n_confirmed": 1,
+          "n_dismissed": 0,
+          "first_revision_session": 10,
+          "discovery_session_hill": 10,
+          "discovery_session_interaction": null,
+          "total_experiments": 72
+        }
+      ],
+      "multimodal": [
+        {
+          "spectrum_rmse": 0.0895063989937973,
+          "process_rmse": 0.09892765500518855,
+          "image_rmse": 0.06964862294283244,
+          "t0_boundary_error": 0.00853,
+          "non_negativity_violation": 0.0
+        },
+        {
+          "spectrum_rmse": 0.11302080809059216,
+          "process_rmse": 0.09093844401445889,
+          "image_rmse": 0.09491617947279005,
+          "t0_boundary_error": 0.07061,
+          "non_negativity_violation": 0.0
+        },
+        {
+          "spectrum_rmse": 0.1114394541980194,
+          "process_rmse": 0.10727177683482086,
+          "image_rmse": 0.08185105868530976,
+          "t0_boundary_error": 0.021,
+          "non_negativity_violation": 0.0
+        }
+      ]
+    },
+    "Local Scientist (Synthetic)": {
+      "summaries": [
+        {
+          "seed": 42,
+          "scenario": "hill_and_interaction",
+          "agent_mode": "local",
+          "y_opt": 6.4267491856153836,
+          "final_test_rmse": 0.09095545014614878,
+          "final_base_rmse": 0.4795327954620726,
+          "final_simple_regret": 5.831999999372783e-06,
+          "drift_rmse": 0.0586780936600941,
+          "true_edits": [
+            "hill_x1",
+            "interaction_x1_x2"
+          ],
+          "final_active_edits": [
+            "hill_x1"
+          ],
+          "dynamic_edits_registered": [],
+          "total_real_experiments": 72,
+          "total_in_silico_rehearsals": 780,
+          "n_revisions": 1
+        },
+        {
+          "seed": 43,
+          "scenario": "hill_and_interaction",
+          "agent_mode": "local",
+          "y_opt": 6.4267491856153836,
+          "final_test_rmse": 0.07645238584116085,
+          "final_base_rmse": 0.3530147066714062,
+          "final_simple_regret": 6.27200000025141e-06,
+          "drift_rmse": 0.048811928523617626,
+          "true_edits": [
+            "hill_x1",
+            "interaction_x1_x2"
+          ],
+          "final_active_edits": [
+            "hill_x1"
+          ],
+          "dynamic_edits_registered": [],
+          "total_real_experiments": 72,
+          "total_in_silico_rehearsals": 780,
+          "n_revisions": 1
+        },
+        {
+          "seed": 44,
+          "scenario": "hill_and_interaction",
+          "agent_mode": "local",
+          "y_opt": 6.4267491856153836,
+          "final_test_rmse": 0.0720714646397588,
+          "final_base_rmse": 0.41694678880772057,
+          "final_simple_regret": 0.0042865919999997,
+          "drift_rmse": 0.05944218238713993,
+          "true_edits": [
+            "hill_x1",
+            "interaction_x1_x2"
+          ],
+          "final_active_edits": [
+            "hill_x1"
+          ],
+          "dynamic_edits_registered": [],
+          "total_real_experiments": 72,
+          "total_in_silico_rehearsals": 780,
+          "n_revisions": 1
+        }
+      ],
+      "multimodal": [
+        {
+          "spectrum_rmse": 0.0895063989937973,
+          "process_rmse": 0.09892765500518855,
+          "image_rmse": 0.06964862294283244,
+          "t0_boundary_error": 0.00853,
+          "non_negativity_violation": 0.0
+        },
+        {
+          "spectrum_rmse": 0.11302080809059216,
+          "process_rmse": 0.09093844401445889,
+          "image_rmse": 0.09491617947279005,
+          "t0_boundary_error": 0.07061,
+          "non_negativity_violation": 0.0
+        },
+        {
+          "spectrum_rmse": 0.1114394541980194,
+          "process_rmse": 0.10727177683482086,
+          "image_rmse": 0.08185105868530976,
+          "t0_boundary_error": 0.021,
+          "non_negativity_violation": 0.0
+        }
+      ]
+    },
+    "Local Scientist (Real Nature 2021)": {
+      "summaries": [
+        {
+          "seed": 42,
+          "scenario": "real_direct_arylation",
+          "agent_mode": "local",
+          "y_opt": 6.0,
+          "final_test_rmse": 0.3427712262225113,
+          "final_base_rmse": 0.37186898974417426,
+          "final_simple_regret": 0.24790945211778048,
+          "drift_rmse": 0.058678093660094036,
+          "true_edits": [],
+          "final_active_edits": [
+            "interaction_x2_x3"
+          ],
+          "dynamic_edits_registered": [],
+          "total_real_experiments": 72,
+          "total_in_silico_rehearsals": 780,
+          "n_revisions": 1
+        },
+        {
+          "seed": 43,
+          "scenario": "real_direct_arylation",
+          "agent_mode": "local",
+          "y_opt": 6.0,
+          "final_test_rmse": 0.35121223773361626,
+          "final_base_rmse": 0.6038347523153432,
+          "final_simple_regret": 0.7840363037037195,
+          "drift_rmse": 0.048811928523617605,
+          "true_edits": [],
+          "final_active_edits": [],
+          "dynamic_edits_registered": [],
+          "total_real_experiments": 72,
+          "total_in_silico_rehearsals": 780,
+          "n_revisions": 0
+        },
+        {
+          "seed": 44,
+          "scenario": "real_direct_arylation",
+          "agent_mode": "local",
+          "y_opt": 6.0,
+          "final_test_rmse": 0.29925676193778505,
+          "final_base_rmse": 0.4044781753225805,
+          "final_simple_regret": 0.24792171087560977,
+          "drift_rmse": 0.059442182387139955,
+          "true_edits": [],
+          "final_active_edits": [],
+          "dynamic_edits_registered": [],
+          "total_real_experiments": 72,
+          "total_in_silico_rehearsals": 780,
+          "n_revisions": 0
+        }
+      ],
+      "multimodal": [
+        {
+          "spectrum_rmse": 0.07383673212509423,
+          "process_rmse": 0.1565091746166706,
+          "image_rmse": 0.06923916074297479,
+          "t0_boundary_error": 0.00685,
+          "non_negativity_violation": 0.00034
+        },
+        {
+          "spectrum_rmse": 0.08215310640460748,
+          "process_rmse": 0.18439346419140223,
+          "image_rmse": 0.07026169836824829,
+          "t0_boundary_error": 0.01397,
+          "non_negativity_violation": 0.0
+        },
+        {
+          "spectrum_rmse": 0.08375490861806359,
+          "process_rmse": 0.19442034844559933,
+          "image_rmse": 0.0698843924710807,
+          "t0_boundary_error": 0.03936,
+          "non_negativity_violation": 0.0
+        }
+      ]
+    }
+  }
+}

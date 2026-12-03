@@ -1,0 +1,56 @@
+seed: 42
+
+domain:
+  dim: 3
+  bounds:
+    - [0.0, 1.0]
+    - [0.0, 1.0]
+    - [0.0, 1.0]
+  reference_point: [0.30, 0.30, 0.30]
+
+oracle:
+  scenario: "hill_and_interaction"   # "hill_and_interaction" | "hill_saturation" | "well_specified_null"
+  obs_noise_std: 0.08
+  outlier_prob: 0.08
+  outlier_magnitude_range: [1.8, 3.2]
+  ref_outlier_prob: 0.03
+  ref_replicates_per_session: 2
+  drift_linear_rate: 0.05
+  drift_sin_amp: 0.25
+  drift_sin_freq: 0.45
+  drift_rw_std: 0.03
+
+loop:
+  n_init_points: 12
+  n_sessions: 25
+  batch_size: 4
+  n_opt_slots: 2
+  n_fals_slots: 2
+  n_candidates: 1000
+  n_test_points: 500
+
+residual_model:
+  kind: "student_t_gp"               # "student_t_gp" | "gaussian_gp" | "zero"
+  df: 3.0
+  noise_init: 0.10
+  prior_std: 0.30
+
+selector:
+  acquisition: "qnei"                # "qnei" | "ucb"
+  ucb_beta: 2.0
+  fals_disagreement_weight: 0.65
+  fals_residual_weight: 0.35
+  fals_epistemic_beta: 1.5
+
+evolution:
+  alpha: 0.05
+  evidence_df: 3.0
+  evidence_scale: 0.105
+  min_obs_before_alarm: 4
+  n_replicates: 2
+  replicate_residual_threshold: 0.25
+  replicate_disagreement_sigma: 4.0
+  bic_min_improvement: 2.0
+  use_replication_gate: true
+  use_structural_revision: true
+  evidence_likelihood: "student_t"   # "student_t" | "gaussian"

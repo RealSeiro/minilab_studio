@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LabWorld — 자가 진화형 가상 실험실</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --border: #dce4f0;
+      --text: #182338;
+      --muted: #5c6c84;
+      --primary: #1a56db;
+      --primary-soft: #e8f0fe;
+      --teal: #0e9f6e;
+      --teal-soft: #def7ec;
+      --amber: #c27803;
+      --amber-soft: #fdf6b2;
+      --purple: #6c2bd9;
+      --purple-soft: #edebfe;
+      --red: #c81e1e;
+      --red-soft: #fde8e8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      background: linear-gradient(120deg, #0f1f3d 0%, #1c3b72 100%);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 2px 10px rgba(15, 31, 61, 0.18);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: #c2d4f4;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .controls select, .controls input {
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-size: 0.84rem;
+    }
+    .controls select option { color: #182338; background: #fff; }
+    .controls input::placeholder { color: #cbd8ef; }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 7px;
+      padding: 8px 13px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+    button:hover:not(:disabled) { opacity: 0.92; }
+    button:active:not(:disabled) { transform: scale(0.98); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: #3b82f6; color: #fff; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-light { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
+
+    main {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 18px 20px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 1px 3px rgba(24, 35, 56, 0.04);
+    }
+    .kpi-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .kpi-val {
+      margin-top: 4px;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .kpi-sub {
+      margin-top: 3px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      margin-right: 4px;
+      margin-top: 2px;
+    }
+    .badge-blue { background: var(--primary-soft); color: var(--primary); }
+    .badge-teal { background: var(--teal-soft); color: var(--teal); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+    .badge-red { background: var(--red-soft); color: var(--red); }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 1024px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 1px 4px rgba(24, 35, 56, 0.04);
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 720px) {
+      .sim-layout { grid-template-columns: 1fr; }
+    }
+    .slider-row { margin-bottom: 11px; }
+    .slider-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .slider-row input[type="range"] { width: 100%; accent-color: var(--primary); }
+
+    .pred-box {
+      background: #f8fafd;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 12px;
+      margin: 10px 0 12px;
+      font-size: 0.83rem;
+    }
+    .pred-main {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .pred-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .heatmap-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+    }
+    .heatmap-toolbar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+    .heatmap-toolbar select {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    #heatmapCanvas {
+      width: 100%;
+      max-width: 350px;
+      aspect-ratio: 1 / 1;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: crosshair;
+      background: #eef2f8;
+    }
+
+    .feed {
+      max-height: 495px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+    }
+    .log-card {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      background: #fafcff;
+    }
+    .log-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.81rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .log-hyp { font-size: 0.83rem; margin-bottom: 5px; }
+    .log-reh { font-size: 0.77rem; color: var(--muted); margin-bottom: 6px; }
+    .proto-item {
+      font-size: 0.77rem;
+      padding: 4px 7px;
+      background: #fff;
+      border: 1px solid #e7edf6;
+      border-radius: 6px;
+      margin-top: 4px;
+    }
+    .ev-card {
+      border-left: 4px solid var(--purple);
+      background: #f9f7ff;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.79rem;
+    }
+    .ev-dismiss { border-left-color: var(--amber); background: #fffcf0; }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 980px) {
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+    .chart-card canvas {
+      width: 100%;
+      height: 195px;
+      display: block;
+    }
+    .status-bar {
+      font-size: 0.8rem;
+      color: #dce7fa;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>LabWorld — LLM 기반 자가 진화형 가상 실험실</h1>
+    <p>LLM 과학자 → 가상 실험실 리허설 → 소수 실제 Wet-Lab 실행 → 드리프트 보정 &amp; 구조 진화</p>
+  </div>
+  <div class="controls">
+    <select id="scenarioSel" title="실제 Wet-Lab 숨은 물리 시나리오">
+      <option value="hill_and_interaction">숨은 물리: Hill 포화 + x1·x2 교호작용</option>
+      <option value="hill_saturation">숨은 물리: Hill 포화만 존재</option>
+      <option value="real_direct_arylation">실제 Wet-Lab 데이터: Direct Arylation (Nature 2021, 1,728건)</option>
+      <option value="well_specified_null">대조군(Null): 초기 이론이 이미 정답</option>
+    </select>
+    <select id="modeSel" title="에이전트 추론 백엔드">
+      <option value="auto">에이전트: Auto (Gemini / 로컬)</option>
+      <option value="local">에이전트: 로컬 과학자</option>
+      <option value="gemini">에이전트: Gemini API</option>
+    </select>
+    <input id="apiKeyInput" type="password" placeholder="GEMINI_API_KEY (선택)" size="18" />
+    <button class="btn-light" onclick="resetLab()">초기화</button>
+    <button class="btn-primary" id="step1Btn" onclick="runAgent(1)">LLM 1라운드 실행</button>
+    <button class="btn-teal" id="step5Btn" onclick="runAgent(5)">5라운드 연속 실행</button>
+  </div>
+</header>
+
+<main>
+  <section class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">세션 / 실제 실험</div>
+      <div class="kpi-val" id="kpiSession">0 / 12회</div>
+      <div class="kpi-sub" id="kpiBackend">대기 중</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">가상 리허설 누적</div>
+      <div class="kpi-val" id="kpiRehearsal">0회</div>
+      <div class="kpi-sub">실제 시료 소모 0원</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">현재 월드모델 물리 구조</div>
+      <div class="kpi-val" id="kpiEdits" style="font-size:0.98rem;">초기 M0</div>
+      <div class="kpi-sub" id="kpiTruth">정답 메커니즘: -</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">예측 오차 (Test RMSE)</div>
+      <div class="kpi-val" id="kpiRmse">-</div>
+      <div class="kpi-sub" id="kpiBaseRmse">Base RMSE: -</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">최고 실제 수율 / Regret</div>
+      <div class="kpi-val" id="kpiYield">-</div>
+      <div class="kpi-sub" id="kpiRegret">최적 대비 Regret: -</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">순차 증거 &amp; 방어 게이트</div>
+      <div class="kpi-val" id="kpiEvidence">E = 1.0 / 40</div>
+      <div class="kpi-sub" id="kpiGate">상태: MONITORING</div>
+    </div>
+  </section>
+
+  <section class="workspace-grid">
+    <div class="card">
+      <h2>
+        <span>가상 실험실 리허설 (In-Silico Simulator)</span>
+        <span class="badge badge-blue" id="sliceTag">x3 = 0.75 단면</span>
+      </h2>
+      <div class="card-sub">
+        슬라이더를 움직이거나 오른쪽 2D 히트맵을 클릭하면 비용 없이 가상 실험 결과를 즉시 예측합니다.
+      </div>
+      <div class="sim-layout">
+        <div>
+          <div class="slider-row">
+            <label><span>x1 (기질 농도)</span><span id="valX1">0.70</span></label>
+            <input type="range" id="slX1" min="0" max="1" step="0.01" value="0.70" oninput="onSliderChange()" />
+          </div>
+          <div class="slider-row">
+            <label><span>x2 (반응 온도)</span><span id="valX2">0.25</span></label>
+            <input type="range" id="slX2" min="0" max="1" step="0.01" value="0.25" oninput="onSliderChange()" />
+          </div>
+          <div class="slider-row">
+            <label><span>x3 (촉매량)</span><span id="valX3">0.75</span></label>
+            <input type="range" id="slX3" min="0" max="1" step="0.01" value="0.75" oninput="onSliderChange(true)" />
+          </div>
+
+          <div class="pred-box">
+            <div class="pred-main" id="predMean">예측 수율: -</div>
+            <div class="pred-row"><span>인식적 불확실성 (σ)</span><strong id="predStd">-</strong></div>
+            <div class="pred-row"><span>Base 물리 예측</span><span id="predBase">-</span></div>
+            <div class="pred-row"><span>Fast Loop 잔차 보정</span><span id="predRes">-</span></div>
+            <div class="pred-row"><span>후보 구조 충돌도</span><span id="predDis">-</span></div>
+          </div>
+
+          <button class="btn-outline" style="width:100%;" id="manualBtn" onclick="runManualExperiment()">
+            이 조건 1건 실제 Wet-Lab 실행
+          </button>
+          <div id="nearestBox" style="margin-top:10px; font-size:0.74rem; color:var(--muted);"></div>
+        </div>
+
+        <div class="heatmap-wrap">
+          <div class="heatmap-toolbar">
+            <span><strong>x1-x2 평면</strong> (클릭하여 조건 선택)</span>
+            <select id="heatmapMetric" onchange="drawHeatmap()">
+              <option value="mean">예측 수율 (μ)</option>
+              <option value="std">불확실성 (σ)</option>
+              <option value="res">Fast Loop 잔차</option>
+            </select>
+          </div>
+          <canvas id="heatmapCanvas" width="320" height="320"></canvas>
+          <div style="font-size:0.74rem; color:var(--muted);">
+            ● 흰 원: 실제 실험 관측점 &nbsp;|&nbsp; ✕ 녹색: 현재 선택 조건
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>AI 과학자 추론 로그 &amp; 모델 진화 이력</span>
+        <span class="badge badge-purple" id="eventCount">진화 이벤트 0건</span>
+      </h2>
+      <div class="card-sub">
+        LLM 과학자가 가상 실험실 리허설 후 어떤 가설과 근거로 소수 실제 실험을 선택했는지, 그리고 모델 구조가 언제 진화했는지 기록합니다.
+      </div>
+      <div class="feed" id="feedContainer"></div>
+    </div>
+  </section>
+
+  <section class="charts-grid">
+    <div class="card">
+      <h2>
+        <span>생성형 UV-Vis 스펙트럼 (400–700 nm)</span>
+        <span class="badge badge-teal" id="specRmseBadge">Spectrum RMSE: -</span>
+      </h2>
+      <div class="card-sub" id="specPeakSummary">
+        445nm 열분해 피크 / 520nm 주생성물 / 615nm Hill 응집 피크 (±2σ)
+      </div>
+      <canvas id="spectrumCanvas" width="420" height="205" style="width:100%; height:205px; display:block;"></canvas>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>생성형 공정 궤적 (0–60 min)</span>
+        <span class="badge badge-blue" id="procRmseBadge">Process RMSE: -</span>
+      </h2>
+      <div class="card-sub" id="physicsSummary">
+        물리 제약 손실(t=0 경계·비음수·평활도)을 준수한 전환율 궤적 생성
+      </div>
+      <canvas id="processCanvas" width="420" height="205" style="width:100%; height:205px; display:block;"></canvas>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>생성형 박막 현미경 이미지 (16×16 CNN)</span>
+        <span class="badge badge-purple" id="imgRmseBadge">Image RMSE: -</span>
+      </h2>
+      <div class="card-sub" id="imgDefectSummary">
+        결정립 균일도 및 고온 핀홀 결함 비율 예측
+      </div>
+      <div style="display:flex; justify-content:center; align-items:center;">
+        <canvas id="imageCanvas" width="205" height="205" style="width:205px; height:205px; border:1px solid var(--border); border-radius:8px;"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section class="charts-grid">
+    <div class="card chart-card">
+      <h2>예측 정확도 변화 (RMSE)</h2>
+      <canvas id="chartRmse" width="420" height="195"></canvas>
+    </div>
+    <div class="card chart-card">
+      <h2>순차 증거 log E_{j,n} vs 기각 임계치</h2>
+      <canvas id="chartEvidence" width="420" height="195"></canvas>
+    </div>
+    <div class="card chart-card">
+      <h2>세션 드리프트 추적 (실제 vs 추정)</h2>
+      <canvas id="chartDrift" width="420" height="195"></canvas>
+    </div>
+  </section>
+</main>
+
+<script>
+let currentState = null;
+let currentHeatmap = null;
+let rehearseTimer = null;
+
+function setBusy(busy) {
+  ["step1Btn", "step5Btn", "manualBtn"].forEach(id => {
+    document.getElementById(id).disabled = busy;
+  });
+}
+
+async function fetchJson(url, opts = {}) {
+  const res = await fetch(url, {
+    headers: { "Content-Type": "application/json" },
+    ...opts,
+  });
+  if (!res.ok) {
+    const err = await res.text();
+    throw new Error(err);
+  }
+  return await res.json();
+}
+
+async function initLoad() {
+  const st = await fetchJson("/api/state");
+  renderState(st);
+  await refreshHeatmap();
+  await triggerRehearse();
+}
+
+async function resetLab() {
+  setBusy(true);
+  try {
+    const body = {
+      scenario: document.getElementById("scenarioSel").value,
+      seed: 42,
+      agent_mode: document.getElementById("modeSel").value,
+      api_key: document.getElementById("apiKeyInput").value || null,
+      model: "gemini-4-hydrogen",
+      use_llm_hypotheses: true,
+    };
+    const st = await fetchJson("/api/reset", { method: "POST", body: JSON.stringify(body) });
+    renderState(st);
+    await refreshHeatmap();
+    await triggerRehearse();
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function runAgent(nRounds) {
+  setBusy(true);
+  try {
+    const out = await fetchJson("/api/agent/step", {
+      method: "POST",
+      body: JSON.stringify({ n_rounds: nRounds }),
+    });
+    renderState(out.state);
+    await refreshHeatmap();
+    await triggerRehearse();
+  } catch (e) {
+    alert("실행 오류: " + e.message);
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function runManualExperiment() {
+  setBusy(true);
+  try {
+    const x1 = parseFloat(document.getElementById("slX1").value);
+    const x2 = parseFloat(document.getElementById("slX2").value);
+    const x3 = parseFloat(document.getElementById("slX3").value);
+    const out = await fetchJson("/api/wetlab/run", {
+      method: "POST",
+      body: JSON.stringify({ protocols: [[x1, x2, x3]] }),
+    });
+    renderState(out.state);
+    await refreshHeatmap();
+    await triggerRehearse();
+  } catch (e) {
+    alert("실행 오류: " + e.message);
+  } finally {
+    setBusy(false);
+  }
+}
+
+function onSliderChange(x3Changed = false) {
+  const x1 = parseFloat(document.getElementById("slX1").value);
+  const x2 = parseFloat(document.getElementById("slX2").value);
+  const x3 = parseFloat(document.getElementById("slX3").value);
+  document.getElementById("valX1").textContent = x1.toFixed(2);
+  document.getElementById("valX2").textContent = x2.toFixed(2);
+  document.getElementById("valX3").textContent = x3.toFixed(2);
+  document.getElementById("sliceTag").textContent = `x3 = ${x3.toFixed(2)} 단면`;
+  drawHeatmap();
+
+  clearTimeout(rehearseTimer);
+  rehearseTimer = setTimeout(async () => {
+    await triggerRehearse();
+    if (x3Changed) await refreshHeatmap();
+  }, 80);
+}
+
+async function triggerRehearse() {
+  const x1 = parseFloat(document.getElementById("slX1").value);
+  const x2 = parseFloat(document.getElementById("slX2").value);
+  const x3 = parseFloat(document.getElementById("slX3").value);
+  const r = await fetchJson("/api/rehearse", {
+    method: "POST",
+    body: JSON.stringify({ x1, x2, x3 }),
+  });
+  document.getElementById("predMean").textContent = `예측 수율: ${r.pred_mean.toFixed(3)}`;
+  document.getElementById("predStd").textContent = `± ${r.pred_std.toFixed(3)}`;
+  document.getElementById("predBase").textContent = r.base_mean.toFixed(3);
+  document.getElementById("predRes").textContent = (r.res_mean >= 0 ? "+" : "") + r.res_mean.toFixed(3);
+  document.getElementById("predDis").textContent = r.disagreement.toFixed(3);
+  document.getElementById("kpiRehearsal").textContent = `${r.in_silico_count}회`;
+
+  if (r.spectral_features) {
+    const sf = r.spectral_features;
+    document.getElementById("specPeakSummary").textContent =
+      `피크 예측 — 445nm(열분해): ${sf.peak_445nm_byproduct.toFixed(2)} | 520nm(주생성물): ${sf.peak_520nm_product.toFixed(2)} | 615nm(Hill 포화): ${sf.peak_615nm_hill.toFixed(2)}`;
+  }
+  if (r.nearest_experiments && r.nearest_experiments.length) {
+    document.getElementById("nearestBox").innerHTML =
+      "<strong>통합 잠재공간 유사 실험:</strong><br/>" +
+      r.nearest_experiments.map(n => `<span class="badge badge-blue">[${n.x.join(", ")}] y=${n.y_corr}</span>`).join(" ");
+  }
+  if (r.spectrum_mean && r.wavelengths) {
+    drawGenerativeBandChart("spectrumCanvas", r.wavelengths, r.spectrum_mean, r.spectrum_std, "#0e9f6e", "파장 (nm)", [
+      { x: 445, label: "445nm", color: "#c81e1e" },
+      { x: 520, label: "520nm", color: "#1a56db" },
+      { x: 615, label: "615nm", color: "#6c2bd9" },
+    ]);
+  }
+  if (r.process_mean && r.process_times) {
+    drawGenerativeBandChart("processCanvas", r.process_times, r.process_mean, r.process_std, "#1a56db", "시간 (min)", []);
+  }
+  if (r.physics_metrics) {
+    const pm = r.physics_metrics;
+    document.getElementById("physicsSummary").textContent =
+      `물리 제약: t=0 오차=${pm.t0_boundary_error.toFixed(3)} | 비음수 위반=${pm.non_negativity_violation.toFixed(4)} | 평활도=${pm.spectral_roughness.toFixed(4)}`;
+  }
+  if (r.image_mean) {
+    drawMicroscopyImage("imageCanvas", r.image_mean);
+    document.getElementById("imgDefectSummary").textContent =
+      `핀홀/어두운 결함 비율: ${(100 * (r.image_defect_score || 0)).toFixed(1)}% (CNN 2D 인코더·디코더)`;
+  }
+}
+
+async function refreshHeatmap() {
+  const x3 = parseFloat(document.getElementById("slX3").value);
+  currentHeatmap = await fetchJson(`/api/heatmap?x3=${x3}&grid_n=25`);
+  drawHeatmap();
+}
+
+function colorRamp(t, mode) {
+  const v = Math.max(0, Math.min(1, t));
+  if (mode === "std") {
+    const r = Math.round(30 + 220 * v);
+    const g = Math.round(45 + 140 * Math.sin(v * Math.PI));
+    const b = Math.round(130 + 100 * (1 - v));
+    return `rgb(${r},${g},${b})`;
+  }
+  if (mode === "res") {
+    const r = v > 0.5 ? Math.round(255 * (v - 0.5) * 2) : 25;
+    const g = Math.round(210 * (1 - Math.abs(v - 0.5) * 2));
+    const b = v < 0.5 ? Math.round(255 * (0.5 - v) * 2) : 35;
+    return `rgb(${r},${g},${b})`;
+  }
+  // Viridis-like clean palette for mean yield
+  const r = Math.round(40 + 210 * Math.pow(v, 1.4));
+  const g = Math.round(35 + 195 * Math.pow(v, 0.8));
+  const b = Math.round(115 + 115 * Math.sin(v * Math.PI * 0.85) - 55 * v);
+  return `rgb(${Math.max(0,Math.min(255,r))},${Math.max(0,Math.min(255,g))},${Math.max(0,Math.min(255,b))})`;
+}
+
+function drawHeatmap() {
+  if (!currentHeatmap) return;
+  const canvas = document.getElementById("heatmapCanvas");
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const metric = document.getElementById("heatmapMetric").value;
+  const grid = metric === "std" ? currentHeatmap.std_grid : (metric === "res" ? currentHeatmap.res_grid : currentHeatmap.mean_grid);
+  const n = currentHeatmap.grid_n;
+
+  let vmin = Infinity, vmax = -Infinity;
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      if (grid[r][c] < vmin) vmin = grid[r][c];
+      if (grid[r][c] > vmax) vmax = grid[r][c];
+    }
+  }
+  const span = Math.max(vmax - vmin, 1e-6);
+  const cellW = W / n, cellH = H / n;
+
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      const t = (grid[r][c] - vmin) / span;
+      ctx.fillStyle = colorRamp(t, metric);
+      // Flip y so x2=0 is at bottom and x2=1 at top
+      const py = H - (r + 1) * cellH;
+      ctx.fillRect(c * cellW, py, Math.ceil(cellW), Math.ceil(cellH));
+    }
+  }
+
+  // Observed real points
+  for (const pt of currentHeatmap.observed_points) {
+    const px = pt.x1 * W;
+    const py = (1 - pt.x2) * H;
+    ctx.beginPath();
+    ctx.arc(px, py, pt.near_slice ? 4.2 : 2.5, 0, Math.PI * 2);
+    ctx.fillStyle = pt.near_slice ? "rgba(255,255,255,0.92)" : "rgba(255,255,255,0.45)";
+    ctx.fill();
+    ctx.strokeStyle = "#0f1f3d";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  // Crosshair at current slider (x1, x2)
+  const sx = parseFloat(document.getElementById("slX1").value) * W;
+  const sy = (1 - parseFloat(document.getElementById("slX2").value)) * H;
+  ctx.strokeStyle = "#10b981";
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.moveTo(sx - 7, sy - 7); ctx.lineTo(sx + 7, sy + 7);
+  ctx.moveTo(sx + 7, sy - 7); ctx.lineTo(sx - 7, sy + 7);
+  ctx.stroke();
+}
+
+document.getElementById("heatmapCanvas").addEventListener("click", (ev) => {
+  const canvas = ev.target;
+  const rect = canvas.getBoundingClientRect();
+  const x1 = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+  const x2 = Math.max(0, Math.min(1, 1 - (ev.clientY - rect.top) / rect.height));
+  document.getElementById("slX1").value = x1.toFixed(2);
+  document.getElementById("slX2").value = x2.toFixed(2);
+  onSliderChange(false);
+});
+
+function renderState(st) {
+  currentState = st;
+  const s = st.summary;
+  document.getElementById("kpiSession").textContent = `${st.session_id} / ${st.n_experiments}회`;
+  document.getElementById("kpiBackend").textContent =
+    st.has_gemini_key ? `Gemini 준비됨 (${st.model})` : "로컬 과학자 에이전트 활성";
+  document.getElementById("kpiRehearsal").textContent = `${st.in_silico_count}회`;
+
+  const editsEl = document.getElementById("kpiEdits");
+  if (st.active_edits.length === 0) {
+    editsEl.innerHTML = `<span class="badge badge-blue">초기 M0 (기본 2차식)</span>`;
+  } else {
+    editsEl.innerHTML = st.active_edits.map(e => {
+      const isDyn = Object.prototype.hasOwnProperty.call(st.dynamic_edits_info || {}, e);
+      return `<span class="badge ${isDyn ? "badge-purple" : "badge-teal"}">${e}${isDyn ? " (동적)" : ""}</span>`;
+    }).join("");
+  }
+  document.getElementById("kpiTruth").textContent = `정답: [${st.true_edits.join(", ")}]`;
+
+  document.getElementById("kpiRmse").textContent = s.test_rmse.toFixed(3);
+  document.getElementById("kpiBaseRmse").textContent = `Base RMSE: ${s.base_rmse.toFixed(3)}`;
+  document.getElementById("kpiYield").textContent = `${s.best_true_yield_observed.toFixed(3)} / ${st.y_opt.toFixed(2)}`;
+  document.getElementById("kpiRegret").textContent = `Regret: ${s.simple_regret.toFixed(4)}`;
+  document.getElementById("kpiEvidence").textContent = `E = ${s.e_value.toFixed(1)} / ${s.threshold.toFixed(0)}`;
+  document.getElementById("kpiGate").textContent =
+    st.gate_state === "PENDING_REPLICATION"
+      ? `⚠ 재현성 검증 대기 (${st.pending_replicates.length}회 예약)`
+      : `상태: ${st.gate_state} (Stage j=${s.stage_j})`;
+
+  document.getElementById("eventCount").textContent = `진화 이벤트 ${st.events.length}건`;
+  if (st.latest_spectrum_rmse !== undefined) {
+    document.getElementById("specRmseBadge").textContent = `Spectrum RMSE: ${Number(st.latest_spectrum_rmse).toFixed(3)}`;
+    document.getElementById("procRmseBadge").textContent = `Process RMSE: ${Number(st.latest_process_rmse).toFixed(3)}`;
+    document.getElementById("imgRmseBadge").textContent = `Image RMSE: ${Number(st.latest_image_rmse || 0).toFixed(3)}`;
+  }
+  renderFeed(st);
+  drawLineChart("chartRmse", st.history, [
+    { key: "base_rmse", label: "Base RMSE", color: "#d95f02" },
+    { key: "test_rmse", label: "World Model RMSE", color: "#0e9f6e" },
+  ]);
+  drawLineChart("chartEvidence", st.history, [
+    { key: "log_e", label: "log E_{j,n}", color: "#c27803" },
+    { key: "log_thresh", label: "log(1/α_j)", color: "#6c2bd9", fn: h => Math.log(Math.max(h.threshold, 1)) },
+  ]);
+  drawLineChart("chartDrift", st.history, [
+    { key: "true_drift", label: "실제 드리프트", color: "#182338" },
+    { key: "est_drift", label: "기준시료 추정", color: "#1a56db" },
+  ]);
+}
+
+function renderFeed(st) {
+  const box = document.getElementById("feedContainer");
+  const items = [];
+
+  for (const ev of st.events) {
+    items.push({ sid: ev.session_id, kind: "event", data: ev });
+  }
+  for (const log of st.scientist_logs) {
+    items.push({ sid: log.session_id, kind: "log", data: log });
+  }
+  items.sort((a, b) => b.sid - a.sid || (a.kind === "event" ? -1 : 1));
+
+  if (items.length === 0) {
+    box.innerHTML = `<div class="log-card"><div class="log-hyp">세션 0 초기 보정(${st.n_experiments}개 시드 실험)이 완료되었습니다. 상단의 <strong>LLM 1라운드 실행</strong> 또는 왼쪽의 <strong>수동 Wet-Lab 실행</strong>을 눌러 폐루프를 시작하세요.</div></div>`;
+    return;
+  }
+
+  box.innerHTML = items.map(it => {
+    if (it.kind === "event") {
+      const ev = it.data;
+      const cls = ev.event_type === "REPLICATION_DISMISSED" ? "ev-card ev-dismiss" : "ev-card";
+      let desc = `<strong>[세션 ${ev.session_id}] ${ev.event_type}</strong>`;
+      if (ev.selected_edit) desc += ` → <span class="badge badge-purple">+${ev.selected_edit}</span> (ΔBIC=${ev.bic_improvement})`;
+      if (ev.edit_rationale) desc += `<div style="margin-top:3px;">${ev.edit_rationale}</div>`;
+      if (ev.replicate_residuals && ev.replicate_residuals.length) {
+        desc += `<div style="margin-top:2px; color:#5c6c84;">반복 검증 잔차: [${ev.replicate_residuals.join(", ")}] (원 잔차: ${ev.suspect_orig_residual})</div>`;
+      }
+      return `<div class="${cls}">${desc}</div>`;
+    }
+    const log = it.data;
+    const protos = (log.selected || []).map(p => {
+      const badgeCls = p.slot_type === "optimization" ? "badge-teal" : (p.slot_type === "falsification" ? "badge-amber" : "badge-red");
+      const slotLabel = p.slot_type === "optimization" ? "최적화" : (p.slot_type === "falsification" ? "반증" : (p.slot_type === "replication" ? "재현검증" : "수동"));
+      return `<div class="proto-item"><span class="badge ${badgeCls}">${slotLabel}</span> <code>[${p.x.join(", ")}]</code> → 보정수율 <strong>${p.y_corr}</strong><br/><span style="color:#5c6c84;">${p.rationale}</span></div>`;
+    }).join("");
+    return `<div class="log-card">
+      <div class="log-head">
+        <span>세션 ${log.session_id} · ${log.backend_used.toUpperCase()}</span>
+        <span class="badge badge-blue">가상리허설 ${log.n_rehearsed}회</span>
+      </div>
+      <div class="log-hyp"><strong>가설:</strong> ${log.hypothesis}</div>
+      <div class="log-reh">${log.rehearsal_summary}</div>
+      ${protos}
+    </div>`;
+  }).join("");
+}
+
+function drawLineChart(canvasId, history, series) {
+  const canvas = document.getElementById(canvasId);
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const pad = { l: 42, r: 12, t: 20, b: 26 };
+  const plotW = W - pad.l - pad.r;
+  const plotH = H - pad.t - pad.b;
+
+  let ymin = Infinity, ymax = -Infinity;
+  const valsList = series.map(s => history.map(h => (s.fn ? s.fn(h) : h[s.key])));
+  for (const arr of valsList) {
+    for (const v of arr) {
+      if (Number.isFinite(v)) {
+        if (v < ymin) ymin = v;
+        if (v > ymax) ymax = v;
+      }
+    }
+  }
+  if (!Number.isFinite(ymin)) { ymin = 0; ymax = 1; }
+  const margin = Math.max((ymax - ymin) * 0.12, 0.05);
+  ymin -= margin; ymax += margin;
+
+  // Grid
+  ctx.strokeStyle = "#e6ecf5";
+  ctx.lineWidth = 1;
+  ctx.font = "10px sans-serif";
+  ctx.fillStyle = "#5c6c84";
+  for (let i = 0; i <= 4; i++) {
+    const y = pad.t + (plotH * i) / 4;
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+    const val = ymax - ((ymax - ymin) * i) / 4;
+    ctx.fillText(val.toFixed(2), 4, y + 3);
+  }
+
+  const n = history.length;
+  series.forEach((s, sIdx) => {
+    const arr = valsList[sIdx];
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    arr.forEach((v, i) => {
+      const px = pad.l + (n <= 1 ? plotW / 2 : (plotW * i) / (n - 1));
+      const py = pad.t + plotH * (1 - (v - ymin) / Math.max(ymax - ymin, 1e-6));
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+
+    // Legend
+    ctx.fillStyle = s.color;
+    ctx.fillRect(pad.l + sIdx * 135, 5, 10, 4);
+    ctx.fillStyle = "#182338";
+    ctx.fillText(s.label, pad.l + 14 + sIdx * 135, 10);
+  });
+}
+
+function drawGenerativeBandChart(canvasId, xs, mean, std, color, xLabel, markers) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const pad = { l: 42, r: 14, t: 18, b: 26 };
+  const plotW = W - pad.l - pad.r;
+  const plotH = H - pad.t - pad.b;
+
+  const upper = mean.map((m, i) => m + 2.0 * (std[i] || 0));
+  const lower = mean.map((m, i) => Math.max(0, m - 2.0 * (std[i] || 0)));
+  let ymin = Math.min(...lower), ymax = Math.max(...upper);
+  const margin = Math.max((ymax - ymin) * 0.14, 0.08);
+  ymin = Math.max(0, ymin - margin);
+  ymax = ymax + margin;
+
+  const xmin = xs[0], xmax = xs[xs.length - 1];
+  const mapX = (xv) => pad.l + plotW * ((xv - xmin) / Math.max(xmax - xmin, 1e-6));
+  const mapY = (yv) => pad.t + plotH * (1 - (yv - ymin) / Math.max(ymax - ymin, 1e-6));
+
+  ctx.strokeStyle = "#e6ecf5";
+  ctx.lineWidth = 1;
+  ctx.font = "10px sans-serif";
+  ctx.fillStyle = "#5c6c84";
+  for (let i = 0; i <= 4; i++) {
+    const y = pad.t + (plotH * i) / 4;
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+    const val = ymax - ((ymax - ymin) * i) / 4;
+    ctx.fillText(val.toFixed(2), 4, y + 3);
+  }
+
+  // Peak markers
+  for (const mk of markers) {
+    const mx = mapX(mk.x);
+    ctx.save();
+    ctx.setLineDash([4, 3]);
+    ctx.strokeStyle = mk.color;
+    ctx.beginPath(); ctx.moveTo(mx, pad.t); ctx.lineTo(mx, pad.t + plotH); ctx.stroke();
+    ctx.fillStyle = mk.color;
+    ctx.fillText(mk.label, mx + 3, pad.t + 10);
+    ctx.restore();
+  }
+
+  // ±2σ confidence band
+  ctx.fillStyle = color === "#0e9f6e" ? "rgba(14,159,110,0.16)" : "rgba(26,86,219,0.16)";
+  ctx.beginPath();
+  xs.forEach((xv, i) => {
+    const px = mapX(xv), py = mapY(upper[i]);
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  });
+  for (let i = xs.length - 1; i >= 0; i--) {
+    ctx.lineTo(mapX(xs[i]), mapY(lower[i]));
+  }
+  ctx.closePath();
+  ctx.fill();
+
+  // Mean curve
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  xs.forEach((xv, i) => {
+    const px = mapX(xv), py = mapY(mean[i]);
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  });
+  ctx.stroke();
+
+  // X-axis ticks
+  ctx.fillStyle = "#5c6c84";
+  ctx.fillText(String(xmin), pad.l, H - 6);
+  ctx.fillText(xLabel, pad.l + plotW / 2 - 20, H - 6);
+  ctx.fillText(String(xmax), W - pad.r - 22, H - 6);
+}
+
+function drawMicroscopyImage(canvasId, imgGrid) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas || !imgGrid || !imgGrid.length) return;
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const n = imgGrid.length;
+  const cw = W / n, ch = H / n;
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      const v = Math.max(0, Math.min(1, imgGrid[r][c]));
+      const g = Math.round(25 + 225 * v);
+      const b = Math.round(50 + 190 * Math.pow(v, 0.85));
+      ctx.fillStyle = `rgb(${Math.round(g * 0.85)}, ${g}, ${b})`;
+      ctx.fillRect(c * cw, r * ch, Math.ceil(cw), Math.ceil(ch));
+    }
+  }
+}
+
+initLoad();
+</script>
+</body>
+</html>

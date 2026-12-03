@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+*.log
+
+# Local checkpoints & env
+.env
+.env.local
+checkpoints_v4/
+
+# Runtime SQLite & custom user domains
+labworld/data/*.db
+labworld/data/domains/*.json
+!labworld/data/domains/battery_electrolyte.json
+!labworld/data/domains/nature2021_organic_smiles.json
+!labworld/data/domains/perovskite_multimodal.json
+
+# OS
+.DS_Store
+Thumbs.db

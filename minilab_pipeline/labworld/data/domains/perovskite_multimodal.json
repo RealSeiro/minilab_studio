@@ -1,0 +1,109 @@
+{
+  "domain_id": "perovskite_multimodal",
+  "name": "Halide Perovskite Thin-Film Lab",
+  "version": 1,
+  "description": "Mixed continuous + additive passivation formulation for perovskite solar cell efficiency and stability.",
+  "variables": [
+    {
+      "name": "Anneal_Temp",
+      "kind": "continuous",
+      "low": 80.0,
+      "high": 200.0,
+      "choices": [],
+      "unit": "C",
+      "description": "Annealing temperature (thermal degradation above 165 C)",
+      "expected_direction": "optimum",
+      "default": 130.0
+    },
+    {
+      "name": "Cs_Ratio",
+      "kind": "continuous",
+      "low": 0.0,
+      "high": 0.4,
+      "choices": [],
+      "unit": "mol",
+      "description": "Cesium A-site cation fraction",
+      "expected_direction": "saturation",
+      "default": 0.15
+    },
+    {
+      "name": "Precursor_Conc",
+      "kind": "continuous",
+      "low": 0.8,
+      "high": 1.6,
+      "choices": [],
+      "unit": "M",
+      "description": "Precursor solution molarity",
+      "expected_direction": "positive",
+      "default": 1.2
+    },
+    {
+      "name": "Additive",
+      "kind": "categorical",
+      "low": 0.0,
+      "high": 1.0,
+      "choices": [
+        "MACl",
+        "PEAI",
+        "BABr",
+        "None"
+      ],
+      "unit": "",
+      "description": "Passivation additive",
+      "expected_direction": "unknown",
+      "default": "MACl"
+    }
+  ],
+  "objectives": [
+    {
+      "name": "PCE",
+      "direction": "maximize",
+      "target_value": null,
+      "unit": "%",
+      "range_low": 0.0,
+      "range_high": 25.0,
+      "weight": 0.75
+    },
+    {
+      "name": "Stability",
+      "direction": "maximize",
+      "target_value": null,
+      "unit": "h",
+      "range_low": 0.0,
+      "range_high": 1000.0,
+      "weight": 0.25
+    }
+  ],
+  "constraints": [
+    {
+      "name": "high_conc_cs_solubility",
+      "kind": "linear_inequality",
+      "coefficients": {
+        "Cs_Ratio": 1.0,
+        "Precursor_Conc": 0.4
+      },
+      "rhs": 0.98,
+      "forbidden": {},
+      "description": "High Cs ratio with very high molarity causes precursor precipitation (Cs_Ratio + 0.4*Precursor_Conc <= 0.98)."
+    }
+  ],
+  "safety_limits": [
+    {
+      "variable": "Anneal_Temp",
+      "min_safe": 60.0,
+      "max_safe": 195.0,
+      "message": "Thermal film decomposition risk above 195 C",
+      "severity": "warn"
+    }
+  ],
+  "metadata": {
+    "is_example": true,
+    "has_simulator": true,
+    "modalities": [
+      "scalar",
+      "uv_vis",
+      "process_log",
+      "microscopy"
+    ]
+  }
+}

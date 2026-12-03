@@ -1,0 +1,2097 @@
+{
+  "summary": {
+    "seed": 42,
+    "scenario": "hill_and_interaction",
+    "agent_mode": "local",
+    "y_opt": 6.4267491856153836,
+    "final_test_rmse": 0.04680111265738273,
+    "final_base_rmse": 0.042245600498189255,
+    "final_simple_regret": 5.831999999372783e-06,
+    "drift_rmse": 0.05973274967306249,
+    "true_edits": [
+      "hill_x1",
+      "interaction_x1_x2"
+    ],
+    "final_active_edits": [
+      "hill_x1",
+      "interaction_x1_x2"
+    ],
+    "dynamic_edits_registered": [],
+    "total_real_experiments": 112,
+    "total_in_silico_rehearsals": 1300,
+    "n_revisions": 2
+  },
+  "history": [
+    {
+      "session_id": 0,
+      "n_experiments": 12,
+      "test_rmse": 0.6350073960347267,
+      "base_rmse": 0.6387225685525434,
+      "best_true_yield_observed": 6.204898296790699,
+      "simple_regret": 0.22185088882468484,
+      "true_drift": 0.0,
+      "est_drift": 0.047089596450273996,
+      "drift_error": 0.047089596450273996,
+      "e_value": 1.0,
+      "log_e": 0.0,
+      "threshold": 40.0,
+      "stage_j": 0,
+      "active_edits": [],
+      "gate_state": "MONITORING",
+      "n_rehearsed": 0
+    },
+    {
+      "session_id": 1,
+      "n_experiments": 16,
+      "test_rmse": 0.6340122598401372,
+      "base_rmse": 0.6387225685525434,
+      "best_true_yield_observed": 6.380303489615383,
+      "simple_regret": 0.04644569600000015,
+      "true_drift": 0.23157487776952185,
+      "est_drift": 0.1775793326761994,
+      "drift_error": 0.05399554509332244,
+      "e_value": 1.0,
+      "log_e": 0.0,
+      "threshold": 40.0,
+      "stage_j": 0,
+      "active_edits": [],
+      "gate_state": "MONITORING",
+      "n_rehearsed": 52
+    },
+    {
+      "session_id": 2,
+      "n_experiments": 20,
+      "test_rmse": 0.6342570482782799,
+      "base_rmse": 0.6387225685525434,
+      "best_true_yield_observed": 6.420735673615384,
+      "simple_regret": 0.0060135119999991105,
+      "true_drift": 0.3573521689828038,
+      "est_drift": 0.26674994924617335,
+      "drift_error": 0.09060221973663046,
+      "e_value": 1.9871645177367106e-10,
+      "log_e": -22.33914217274909,
+      "threshold": 40.0,
+      "stage_j": 0,
+      "active_edits": [],
+      "gate_state": "MONITORING",
+      "n_rehearsed": 52
+    },
+    {
+      "session_id": 3,
+      "n_experiments": 24,
+      "test_rmse": 0.6157944747266065,
+      "base_rmse": 0.6387225685525434,
+      "best_true_yield_observed": 6.420735673615384,
+      "simple_regret": 0.0060135119999991105,
+      "true_drift": 0.4895101389786676,
+      "est_drift": 0.39511001644068244,
+      "drift_error": 0.09440012253798513,
+      "e_value": 2.0576461098737816e-10,
+      "log_e": -22.304288265588305,
+      "threshold": 40.0,
+      "stage_j": 0,
+      "active_edits": [],
+      "gate_state": "MONITORING",
+      "n_rehearsed": 52
+    },
+    {
+      "session_id": 4,
+      "n_experiments": 28,
+      "test_rmse": 0.4981849324868043,
+      "base_rmse": 0.6387225685525434,
+      "best_true_yield_observed": 6.421577857615384,
+      "simple_regret": 0.00517132799999942,
+      "true_drift": 0.5694620976665634,
+      "est_drift": 0.6074818490046485,
+      "drift_error": 0.038019751338085106,
+      "e_value": 1.6633012503434834e-08,
+      "log_e": -17.911876411413722,
+      "threshold": 40.0,
+      "stage_j": 0,
+      "active_edits": [],
+      "gate_state": "MONITORING",
+      "n_rehearsed": 52
+    },
+    {
+      "session_id": 5,
+      "n_experiments": 32,
+      "test_rmse": 0.5816464748360567,
+      "base_rmse": 0.6387225685525434,
+      "best_true_yield_observed": 6.421577857615384,
+      "simple_regret": 0.00517132799999942,
+      "true_drift": 0.5633196576400934,
+      "est_drift": 0.6158103941671147,
+      "drift_error": 0.0524907365270213,
+      "e_value": 1.5606132653272258e-07,
+      "log_e": -15.67301678814832,
+      "threshold": 40.0,
+      "stage_j": 0,
+      "active_edits": [],
+      "gate_state": "MONITORING",
+      "n_rehearsed": 52
+    },
+    {
+      "session_id": 6,
+      "n_experiments": 36,
+      "test_rmse": 0.37239709363413764,
+      "base_rmse": 0.6387225685525434,
+      "best_true_yield_observed": 6.421577857615384,
+      "simple_regret": 0.00517132799999942,
+      "true_drift": 0.4900027881986363,
+      "est_drift": 0.5155776197455832,
+      "drift_error": 0.025574831546946952,
+      "e_value": 3.2774576869738046e-09,
+      "log_e": -19.53619781052695,
+      "threshold": 40.0,
+      "stage_j": 0,
+      "active_edits": [],
+      "gate_state": "MONITORING",
+      "n_rehearsed": 52
+    },
+    {
+      "session_id": 7,
+      "n_experiments": 40,
+      "test_rmse": 0.2119009840748962,
+      "base_rmse": 0.6387225685525434,
+      "best_true_yield_observed": 6.422055137615384,
+      "simple_regret": 0.004694047999999285,
+      "true_drift": 0.39967867016685166,
+      "est_drift": 0.4521904231434972,
+      "drift_error": 0.052511752976645565,
+      "e_value": 4.117735394618694e-08,
+      "log_e": -17.00537739321051,
+      "threshold": 40.0,
+      "stage_j": 0,
+      "active_edits": [],
+      "gate_state": "MONITORING",
+      "n_rehearsed": 52
+    },
+    {
+      "session_id": 8,
+      "n_experiments": 44,
+      "test_rmse": 0.33238851775396694,
+      "base_rmse": 0.6387225685525434,
+      "best_true_yield_observed": 6.426351353615384,
+      "simple_regret": 0.00039783199999998686,
+      "true_drift": 0.33250676507592763,
+      "est_drift": 0.3535063887095937,
+      "drift_error": 0.020999623633666087,
+      "e_value": 5.088832480112933e-07,
+      "log_e": -14.4910472219298,
+      "threshold": 40.0,
+      "stage_j": 0,
+      "active_edits": [],
+      "gate_state": "MONITORING",
+      "n_rehearsed": 52
+    },
+    {
+      "session_id": 9,
+      "n_experiments": 48,
+      "test_rmse": 0.16918070234523663,
+      "base_rmse": 0.6387225685525434,
+      "best_true_yield_observed": 6.426351353615384,
+      "simple_regret": 0.00039783199999998686,
+      "true_drift": 0.2789053892329533,
+      "est_drift": 0.33839426105715575,
+      "drift_error": 0.05948887182420243,
+      "e_value": 8.881450428591161e-10,
+      "log_e": -20.841886049721282,
+      "threshold": 40.0,
+      "stage_j": 0,
+      "active_edits": [],
+      "gate_state": "MONITORING",
+      "n_rehearsed": 52
+    },
+    {
+      "session_id": 10,
+      "n_experiments": 52,
+      "test_rmse": 0.13125889434206586,
+      "base_rmse": 0.6387225685525434,
+      "best_true_yield_observed": 6.426351353615384,
+      "simple_regret": 0.00039783199999998686,
+      "true_drift": 0.23126206014816952,
+      "est_drift": 0.2746348654120925,
+      "drift_error": 0.04337280526392295,
+      "e_value": 9.20255904598142e-08,
+      "log_e": -16.20119914140401,
+      "threshold": 40.0,
+      "stage_j": 0,
+      "active_edits": [],
+      "gate_state": "MONITORING",
+      "n_rehearsed": 52
+    },
+    {
+      "session_id": 11,
+      "n_experiments": 56,
+      "test_rmse": 0.11542910669995639,
+      "base_rmse": 0.6387225685525434,
+      "best_true_yield_observed": 6.426743353615384,
+      "simple_regret": 5.831999999372783e-06,
+      "true_drift": 0.2583035403705848,
+      "est_drift": 0.22607655042704455,
+      "drift_error": 0.03222698994354023,
+      "e_value": 0.507125877872964,
+      "log_e": -0.6789960263789585,
+      "threshold": 40.0,
+      "stage_j": 0,
+      "active_edits": [],
+      "gate_state": "MONITORING",
+      "n_rehearsed": 52
+    },
+    {
+      "session_id": 12,
+      "n_experiments": 60,
+      "test_rmse": 0.11739535570842306,
+      "base_rmse": 0.6387225685525434,
+      "best_true_yield_observed": 6.426743353615384,
+      "simple_regret": 5.831999999372783e-06,
+      "true_drift": 0.41360211810763,
+      "est_drift": 0.4456803074294122,
+      "drift_error": 0.03207818932178225,
+      "e_value": 87499.89133486434,
+      "log_e": 11.37939283045767,
+      "threshold": 40.0,
+      "stage_j": 0,
+      "active_edits": [],
+      "gate_state": "PENDING_REPLICATION",
+      "n_rehearsed": 52
+    },
+    {
+      "session_id": 13,
+      "n_experiments": 64,
+      "test_rmse": 0.10058138869757663,
+      "base_rmse": 0.4795327954620726,
+      "best_true_yield_observed": 6.426743353615384,
+      "simple_regret": 5.831999999372783e-06,
+      "true_drift": 0.5381669678096278,
+      "est_drift": 0.6392576470203024,
+      "drift_error": 0.1010906792106746,
+      "e_value": 1.0,
+      "log_e": 0.0,
+      "threshold": 80.0,
+      "stage_j": 1,
+      "active_edits": [
+        "hill_x1"
+      ],
+      "gate_state": "MONITORING",
+      "n_rehearsed": 52
+    },
+    {
+      "session_id": 14,
+      "n_experiments": 68,
+      "test_rmse": 0.1013535695964158,
+      "base_rmse": 0.4795327954620726,
+      "best_true_yield_observed": 6.426743353615384,
+      "simple_regret": 5.831999999372783e-06,
+      "true_drift": 0.7036731928503198,
+      "est_drift": 0.7850959688969057,
+      "drift_error": 0.08142277604658588,
+      "e_value": 1.0,
+      "log_e": 0.0,
+      "threshold": 80.0,
+      "stage_j": 1,
+      "active_edits": [
+        "hill_x1"
+      ],
+      "gate_state": "MONITORING",
+      "n_rehearsed": 52
+    },
+    {
+      "session_id": 15,
+      "n_experiments": 72,
+      "test_rmse": 0.09095545014614878,
+      "base_rmse": 0.4795327954620726,
+      "best_true_yield_observed": 6.426743353615384,
+      "simple_regret": 5.831999999372783e-06,
+      "true_drift": 0.856450561025106,
+      "est_drift": 0.8775876387166213,
+      "drift_error": 0.021137077691515294,
+      "e_value": 0.01517917322748809,
+      "log_e": -4.187830973090255,
+      "threshold": 80.0,
+      "stage_j": 1,
+      "active_edits": [
+        "hill_x1"
+      ],
+      "gate_state": "MONITORING",
+      "n_rehearsed": 52
+    },
+    {
+      "session_id": 16,
+      "n_experiments": 76,
+      "test_rmse": 0.06384293304613438,
+      "base_rmse": 0.4795327954620726,
+      "best_true_yield_observed": 6.426743353615384,
+      "simple_regret": 5.831999999372783e-06,
+      "true_drift": 1.0092245606221255,
+      "est_drift": 1.0414383225938206,
+      "drift_error": 0.03221376197169512,
+      "e_value": 0.0014543642524535367,
+      "log_e": -6.533186413739209,
+      "threshold": 80.0,
+      "stage_j": 1,
+      "active_edits": [
+        "hill_x1"
+      ],
+      "gate_state": "MONITORING",
+      "n_rehearsed": 52
+    },
+    {
+      "session_id": 17,
+      "n_experiments": 80,
+      "test_rmse": 0.080736712635967,
+      "base_rmse": 0.4795327954620726,
+      "best_true_yield_observed": 6.426743353615384,
+      "simple_regret": 5.831999999372783e-06,
+      "true_drift": 1.13566916206656,
+      "est_drift": 1.1978369510060034,
+      "drift_error": 0.062167788939443414,
+      "e_value": 7.680294988608396e-07,
+      "log_e": -14.079437694561332,
+      "threshold": 80.0,
+      "stage_j": 1,
+      "active_edits": [
+        "hill_x1"
+      ],
+      "gate_state": "MONITORING",
+      "n_rehearsed": 52
+    },
+    {
+      "session_id": 18,
+      "n_experiments": 84,
+      "test_rmse": 0.07776924039264517,
+      "base_rmse": 0.4795327954620726,
+      "best_true_yield_observed": 6.426743353615384,
+      "simple_regret": 5.831999999372783e-06,
+      "true_drift": 1.2322184799140026,
+      "est_drift": 1.2379076715716009,
+      "drift_error": 0.0056891916575982915,
+      "e_value": 0.00013580167531714575,
+      "log_e": -8.904315006265216,
+      "threshold": 80.0,
+      "stage_j": 1,
+      "active_edits": [
+        "hill_x1"
+      ],
+      "gate_state": "MONITORING",
+      "n_rehearsed": 52
+    },
+    {
+      "session_id": 19,
+      "n_experiments": 88,
+      "test_rmse": 0.07710540399080103,
+      "base_rmse": 0.4795327954620726,
+      "best_true_yield_observed": 6.426743353615384,
+      "simple_regret": 5.831999999372783e-06,
+      "true_drift": 1.2640801284770533,
+      "est_drift": 1.306877224168345,
+      "drift_error": 0.04279709569129175,
+      "e_value": 2.369564629084149,
+      "log_e": 0.8627062374636039,
+      "threshold": 80.0,
+      "stage_j": 1,
+      "active_edits": [
+        "hill_x1"
+      ],
+      "gate_state": "MONITORING",
+      "n_rehearsed": 52
+    },
+    {
+      "session_id": 20,
+      "n_experiments": 92,
+      "test_rmse": 0.08149653293004085,
+      "base_rmse": 0.4795327954620726,
+      "best_true_yield_observed": 6.426743353615384,
+      "simple_regret": 5.831999999372783e-06,
+      "true_drift": 1.190649945430998,
+      "est_drift": 1.113353277801723,
+      "drift_error": 0.077296667629275,
+      "e_value": 14.131068150754377,
+      "log_e": 2.648375788372532,
+      "threshold": 80.0,
+      "stage_j": 1,
+      "active_edits": [
+        "hill_x1"
+      ],
+      "gate_state": "MONITORING",
+      "n_rehearsed": 52
+    },
+    {
+      "session_id": 21,
+      "n_experiments": 96,
+      "test_rmse": 0.07961840343408463,
+      "base_rmse": 0.4795327954620726,
+      "best_true_yield_observed": 6.426743353615384,
+      "simple_regret": 5.831999999372783e-06,
+      "true_drift": 1.1735443699277945,
+      "est_drift": 1.1093089964641123,
+      "drift_error": 0.06423537346368224,
+      "e_value": 1475706.2864979552,
+      "log_e": 14.204647271453279,
+      "threshold": 80.0,
+      "stage_j": 1,
+      "active_edits": [
+        "hill_x1"
+      ],
+      "gate_state": "PENDING_REPLICATION",
+      "n_rehearsed": 52
+    },
+    {
+      "session_id": 22,
+      "n_experiments": 100,
+      "test_rmse": 0.04210125050614376,
+      "base_rmse": 0.042245600498189255,
+      "best_true_yield_observed": 6.426743353615384,
+      "simple_regret": 5.831999999372783e-06,
+      "true_drift": 1.1336808452281462,
+      "est_drift": 1.1003880844664675,
+      "drift_error": 0.03329276076167864,
+      "e_value": 1.0,
+      "log_e": 0.0,
+      "threshold": 160.0,
+      "stage_j": 2,
+      "active_edits": [
+        "hill_x1",
+        "interaction_x1_x2"
+      ],
+      "gate_state": "MONITORING",
+      "n_rehearsed": 52
+    },
+    {
+      "session_id": 23,
+      "n_experiments": 104,
+      "test_rmse": 0.04228111554743221,
+      "base_rmse": 0.042245600498189255,
+      "best_true_yield_observed": 6.426743353615384,
+      "simple_regret": 5.831999999372783e-06,
+      "true_drift": 1.0427700666601527,
+      "est_drift": 1.1038173765073167,
+      "drift_error": 0.061047309847164,
+      "e_value": 1.0,
+      "log_e": 0.0,
+      "threshold": 160.0,
+      "stage_j": 2,
+      "active_edits": [
+        "hill_x1",
+        "interaction_x1_x2"
+      ],
+      "gate_state": "MONITORING",
+      "n_rehearsed": 52
+    },
+    {
+      "session_id": 24,
+      "n_experiments": 108,
+      "test_rmse": 0.042947751782470144,
+      "base_rmse": 0.042245600498189255,
+      "best_true_yield_observed": 6.426743353615384,
+      "simple_regret": 5.831999999372783e-06,
+      "true_drift": 1.057485837596339,
+      "est_drift": 1.0736689323372832,
+      "drift_error": 0.01618309474094426,
+      "e_value": 0.05398226808817023,
+      "log_e": -2.91909965508027,
+      "threshold": 160.0,
+      "stage_j": 2,
+      "active_edits": [
+        "hill_x1",
+        "interaction_x1_x2"
+      ],
+      "gate_state": "MONITORING",
+      "n_rehearsed": 52
+    },
+    {
+      "session_id": 25,
+      "n_experiments": 112,
+      "test_rmse": 0.04680111265738273,
+      "base_rmse": 0.042245600498189255,
+      "best_true_yield_observed": 6.426743353615384,
+      "simple_regret": 5.831999999372783e-06,
+      "true_drift": 1.1258027071149215,
+      "est_drift": 1.000448864438398,
+      "drift_error": 0.1253538426765235,
+      "e_value": 0.0044082930935501405,
+      "log_e": -5.424267718064716,
+      "threshold": 160.0,
+      "stage_j": 2,
+      "active_edits": [
+        "hill_x1",
+        "interaction_x1_x2"
+      ],
+      "gate_state": "MONITORING",
+      "n_rehearsed": 52
+    }
+  ],
+  "events": [
+    {
+      "session_id": 12,
+      "event_type": "ALARM",
+      "stage_j": 0,
+      "suspect_x": [
+        0.9613,
+        0.9616,
+        0.1871
+      ],
+      "suspect_orig_residual": -0.6613153459183732,
+      "replicate_residuals": [],
+      "selected_edit": null,
+      "bic_improvement": null,
+      "e_value": 87499.89133486434,
+      "threshold": 40.0,
+      "proposed_hypotheses": [],
+      "edit_rationale": null
+    },
+    {
+      "session_id": 13,
+      "event_type": "REPLICATION_CONFIRMED",
+      "stage_j": 0,
+      "suspect_x": [
+        0.9613,
+        0.9616,
+        0.1871
+      ],
+      "suspect_orig_residual": -0.6613153459183732,
+      "replicate_residuals": [
+        -0.5942463952832115,
+        -0.77265991203052
+      ],
+      "selected_edit": null,
+      "bic_improvement": null,
+      "e_value": 87499.89133486434,
+      "threshold": 40.0,
+      "proposed_hypotheses": [],
+      "edit_rationale": null
+    },
+    {
+      "session_id": 13,
+      "event_type": "STRUCTURAL_REVISION",
+      "stage_j": 0,
+      "suspect_x": null,
+      "suspect_orig_residual": null,
+      "replicate_residuals": [],
+      "selected_edit": "hill_x1",
+      "bic_improvement": 36.2641407484183,
+      "e_value": 87499.89133486434,
+      "threshold": 40.0,
+      "proposed_hypotheses": [
+        {
+          "name": "exp_decay_x1_x2",
+          "expr": "exp(-3 * x1) * x2",
+          "rationale": "잔차 상관도 0.49: 저농도 x1 영역에서 x2 민감도가 지수적으로 변하는 감쇠 결합 항 제안 (x1_high 중앙잔차=-0.0047, x1·x2 고구간=-0.0469)",
+          "source": "local"
+        },
+        {
+          "name": "sigmoid_x1",
+          "expr": "1 / (1 + exp(-12 * (x1 - 0.55)))",
+          "rationale": "잔차 상관도 0.16: 고농도 x1 구간에서 급격히 전이되는 시그모이드 포화 항 제안 (x1_high 중앙잔차=-0.0047, x1·x2 고구간=-0.0469)",
+          "source": "local"
+        },
+        {
+          "name": "tanh_x1",
+          "expr": "tanh(6 * (x1 - 0.55))",
+          "rationale": "잔차 상관도 0.16: 중간 농도(x1≈0.55) 전후로 반응 경향이 반전되는 쌍곡탄젠트 전이 항 제안 (x1_high 중앙잔차=-0.0047, x1·x2 고구간=-0.0469)",
+          "source": "local"
+        }
+      ],
+      "edit_rationale": "기본 편집 문법 채택: Hill saturation along x1: x1^8 / (x1^8 + K^8)"
+    },
+    {
+      "session_id": 21,
+      "event_type": "ALARM",
+      "stage_j": 1,
+      "suspect_x": [
+        0.03,
+        0.0092,
+        0.6102
+      ],
+      "suspect_orig_residual": -1.3314708631786851,
+      "replicate_residuals": [],
+      "selected_edit": null,
+      "bic_improvement": null,
+      "e_value": 1475706.2864979552,
+      "threshold": 80.0,
+      "proposed_hypotheses": [],
+      "edit_rationale": null
+    },
+    {
+      "session_id": 22,
+      "event_type": "REPLICATION_CONFIRMED",
+      "stage_j": 1,
+      "suspect_x": [
+        0.03,
+        0.0092,
+        0.6102
+      ],
+      "suspect_orig_residual": -1.3314708631786851,
+      "replicate_residuals": [
+        -1.2530519455779434,
+        -1.073670602288279
+      ],
+      "selected_edit": null,
+      "bic_improvement": null,
+      "e_value": 1475706.2864979552,
+      "threshold": 80.0,
+      "proposed_hypotheses": [],
+      "edit_rationale": null
+    },
+    {
+      "session_id": 22,
+      "event_type": "STRUCTURAL_REVISION",
+      "stage_j": 1,
+      "suspect_x": null,
+      "suspect_orig_residual": null,
+      "replicate_residuals": [],
+      "selected_edit": "interaction_x1_x2",
+      "bic_improvement": 130.28147647532109,
+      "e_value": 1475706.2864979552,
+      "threshold": 80.0,
+      "proposed_hypotheses": [
+        {
+          "name": "exp_decay_x1_x2",
+          "expr": "exp(-3 * x1) * x2",
+          "rationale": "잔차 상관도 0.53: 저농도 x1 영역에서 x2 민감도가 지수적으로 변하는 감쇠 결합 항 제안 (x1_high 중앙잔차=-0.0065, x1·x2 고구간=-0.2338)",
+          "source": "local"
+        },
+        {
+          "name": "thresh_x1_x2",
+          "expr": "maximum(x1 - 0.4, 0) * x2",
+          "rationale": "잔차 상관도 0.14: x1 > 0.4 조건에서 x2와 결합해 비선형 편차를 만드는 임계 교호작용 항 제안 (x1_high 중앙잔차=-0.0065, x1·x2 고구간=-0.2338)",
+          "source": "local"
+        },
+        {
+          "name": "quad_interaction_x1_x2",
+          "expr": "(x1 ** 2) * x2",
+          "rationale": "잔차 상관도 0.13: x1 고농도와 x2 고온이 겹칠 때 증폭되는 2차 교호작용 항 제안 (x1_high 중앙잔차=-0.0065, x1·x2 고구간=-0.2338)",
+          "source": "local"
+        }
+      ],
+      "edit_rationale": "기본 편집 문법 채택: Bilinear interaction x1 * x2"
+    }
+  ],
+  "scientist_logs": [
+    {
+      "session_id": 1,
+      "backend_used": "local",
+      "hypothesis": "세션 1: 초기 2차 모델(M0)에 누락된 비선형 포화/교호작용 메커니즘을 탐색하며 예측 수율 6.31 극대화",
+      "rehearsal_summary": "총 52개 프로토콜 가상 리허설 완료 — 최고 예측 수율 6.31 @ [1.0, 0.0, 0.6823], 최대 구조 충돌도 1.66 @ [0.0687, 0.1889, 0.5027] (순차 증거 E=1.0/40)",
+      "n_rehearsed": 52,
+      "selected": [
+        {
+          "x": [
+            1.0,
+            0.0158,
+            0.5455
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.29±0.08)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.2918,
+          "pred_std": 0.0802,
+          "y_corr": 6.464
+        },
+        {
+          "x": [
+            1.0,
+            0.0909,
+            0.554
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.27±0.08)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.2692,
+          "pred_std": 0.0796,
+          "y_corr": 6.3708
+        },
+        {
+          "x": [
+            0.0606,
+            0.2092,
+            0.0294
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.09)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 1.1699,
+          "pred_std": 0.0873,
+          "y_corr": 1.549
+        },
+        {
+          "x": [
+            0.1575,
+            0.1946,
+            0.9581
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.08)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 2.6037,
+          "pred_std": 0.0842,
+          "y_corr": 2.0542
+        }
+      ]
+    },
+    {
+      "session_id": 2,
+      "backend_used": "local",
+      "hypothesis": "세션 2: 초기 2차 모델(M0)에 누락된 비선형 포화/교호작용 메커니즘을 탐색하며 예측 수율 6.35 극대화",
+      "rehearsal_summary": "총 52개 프로토콜 가상 리허설 완료 — 최고 예측 수율 6.35 @ [1.0, 0.0, 0.6071], 최대 구조 충돌도 0.35 @ [0.9645, 0.6793, 0.2301] (순차 증거 E=1.0/40)",
+      "n_rehearsed": 52,
+      "selected": [
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.625
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.35±0.08)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.3487,
+          "pred_std": 0.0768,
+          "y_corr": 6.6249
+        },
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.6633
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.34±0.08)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.3448,
+          "pred_std": 0.078,
+          "y_corr": 6.5526
+        },
+        {
+          "x": [
+            0.9972,
+            0.6917,
+            0.0762
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.09)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 4.6018,
+          "pred_std": 0.0894,
+          "y_corr": 4.9209
+        },
+        {
+          "x": [
+            0.9767,
+            0.442,
+            0.0033
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.09)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 4.6347,
+          "pred_std": 0.0888,
+          "y_corr": 5.4193
+        }
+      ]
+    },
+    {
+      "session_id": 3,
+      "backend_used": "local",
+      "hypothesis": "세션 3: 초기 2차 모델(M0)에 누락된 비선형 포화/교호작용 메커니즘을 탐색하며 예측 수율 6.40 극대화",
+      "rehearsal_summary": "총 52개 프로토콜 가상 리허설 완료 — 최고 예측 수율 6.40 @ [1.0, 0.0, 0.5675], 최대 구조 충돌도 0.27 @ [0.267, 0.3199, 0.9568] (순차 증거 E=0.0/40)",
+      "n_rehearsed": 52,
+      "selected": [
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.6313
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.41±0.08)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4092,
+          "pred_std": 0.0816,
+          "y_corr": 6.5858
+        },
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.5942
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.41±0.08)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4051,
+          "pred_std": 0.0806,
+          "y_corr": 6.5281
+        },
+        {
+          "x": [
+            0.2633,
+            0.0297,
+            0.6797
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.11)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 3.5834,
+          "pred_std": 0.1093,
+          "y_corr": 2.15
+        },
+        {
+          "x": [
+            0.9329,
+            0.9901,
+            0.4494
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.11)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 4.8033,
+          "pred_std": 0.1093,
+          "y_corr": 4.2997
+        }
+      ]
+    },
+    {
+      "session_id": 4,
+      "backend_used": "local",
+      "hypothesis": "세션 4: 초기 2차 모델(M0)에 누락된 비선형 포화/교호작용 메커니즘을 탐색하며 예측 수율 6.44 극대화",
+      "rehearsal_summary": "총 52개 프로토콜 가상 리허설 완료 — 최고 예측 수율 6.44 @ [1.0, 0.0, 0.5787], 최대 구조 충돌도 0.62 @ [0.5092, 0.0779, 0.5961] (순차 증거 E=0.0/40)",
+      "n_rehearsed": 52,
+      "selected": [
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.6337
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.45±0.08)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4468,
+          "pred_std": 0.0826,
+          "y_corr": 6.4358
+        },
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.6696
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.44±0.09)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4407,
+          "pred_std": 0.0853,
+          "y_corr": 6.4095
+        },
+        {
+          "x": [
+            0.3808,
+            0.0152,
+            0.9914
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.13)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 3.6886,
+          "pred_std": 0.1309,
+          "y_corr": 2.4249
+        },
+        {
+          "x": [
+            0.4411,
+            0.0071,
+            0.3846
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.13)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 4.2545,
+          "pred_std": 0.1286,
+          "y_corr": 2.7542
+        }
+      ]
+    },
+    {
+      "session_id": 5,
+      "backend_used": "local",
+      "hypothesis": "세션 5: 초기 2차 모델(M0)에 누락된 비선형 포화/교호작용 메커니즘을 탐색하며 예측 수율 6.47 극대화",
+      "rehearsal_summary": "총 52개 프로토콜 가상 리허설 완료 — 최고 예측 수율 6.47 @ [1.0, 0.0, 0.6503], 최대 구조 충돌도 0.90 @ [0.6658, 0.0102, 0.1084] (순차 증거 E=0.0/40)",
+      "n_rehearsed": 52,
+      "selected": [
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.6453
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.48±0.09)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4755,
+          "pred_std": 0.0866,
+          "y_corr": 6.3668
+        },
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.6102
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.48±0.08)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4753,
+          "pred_std": 0.0835,
+          "y_corr": 6.3646
+        },
+        {
+          "x": [
+            0.9613,
+            0.9616,
+            0.1871
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.20)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 4.3231,
+          "pred_std": 0.1983,
+          "y_corr": 3.958
+        },
+        {
+          "x": [
+            0.6505,
+            0.1428,
+            0.9352
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.21)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 4.6716,
+          "pred_std": 0.2065,
+          "y_corr": 5.0254
+        }
+      ]
+    },
+    {
+      "session_id": 6,
+      "backend_used": "local",
+      "hypothesis": "세션 6: 초기 2차 모델(M0)에 누락된 비선형 포화/교호작용 메커니즘을 탐색하며 예측 수율 6.44 극대화",
+      "rehearsal_summary": "총 52개 프로토콜 가상 리허설 완료 — 최고 예측 수율 6.44 @ [1.0, 0.0, 0.6361], 최대 구조 충돌도 1.01 @ [0.3391, 0.8794, 0.4599] (순차 증거 E=0.0/40)",
+      "n_rehearsed": 52,
+      "selected": [
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.6384
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.44±0.07)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4431,
+          "pred_std": 0.0716,
+          "y_corr": 6.3173
+        },
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.6025
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.44±0.07)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4402,
+          "pred_std": 0.0708,
+          "y_corr": 6.3467
+        },
+        {
+          "x": [
+            0.9918,
+            0.9089,
+            0.6699
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.14)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 5.1217,
+          "pred_std": 0.1415,
+          "y_corr": 4.5187
+        },
+        {
+          "x": [
+            0.3761,
+            0.9813,
+            0.6251
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.15)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 2.9102,
+          "pred_std": 0.1538,
+          "y_corr": 1.797
+        }
+      ]
+    },
+    {
+      "session_id": 7,
+      "backend_used": "local",
+      "hypothesis": "세션 7: 초기 2차 모델(M0)에 누락된 비선형 포화/교호작용 메커니즘을 탐색하며 예측 수율 6.43 극대화",
+      "rehearsal_summary": "총 52개 프로토콜 가상 리허설 완료 — 최고 예측 수율 6.43 @ [1.0, 0.0, 0.6979], 최대 구조 충돌도 0.93 @ [0.2753, 0.1586, 0.7963] (순차 증거 E=0.0/40)",
+      "n_rehearsed": 52,
+      "selected": [
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.6734
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.44±0.07)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4383,
+          "pred_std": 0.0743,
+          "y_corr": 6.5144
+        },
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.6306
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.44±0.06)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4442,
+          "pred_std": 0.0644,
+          "y_corr": 6.4065
+        },
+        {
+          "x": [
+            0.347,
+            0.1857,
+            0.4968
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.22)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 2.9308,
+          "pred_std": 0.2172,
+          "y_corr": 2.2762
+        },
+        {
+          "x": [
+            0.3935,
+            0.0427,
+            0.075
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.27)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 2.669,
+          "pred_std": 0.2674,
+          "y_corr": 2.059
+        }
+      ]
+    },
+    {
+      "session_id": 8,
+      "backend_used": "local",
+      "hypothesis": "세션 8: 초기 2차 모델(M0)에 누락된 비선형 포화/교호작용 메커니즘을 탐색하며 예측 수율 6.42 극대화",
+      "rehearsal_summary": "총 52개 프로토콜 가상 리허설 완료 — 최고 예측 수율 6.42 @ [1.0, 0.0, 0.716], 최대 구조 충돌도 1.05 @ [0.3684, 0.894, 0.9435] (순차 증거 E=0.0/40)",
+      "n_rehearsed": 52,
+      "selected": [
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.7723
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.38±0.11)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.3824,
+          "pred_std": 0.1113,
+          "y_corr": 6.3207
+        },
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.7095
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.43±0.07)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4271,
+          "pred_std": 0.0686,
+          "y_corr": 6.4111
+        },
+        {
+          "x": [
+            0.9941,
+            0.9472,
+            0.9974
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.32)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 4.1444,
+          "pred_std": 0.3208,
+          "y_corr": 4.3888
+        },
+        {
+          "x": [
+            0.3681,
+            0.8824,
+            0.9224
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.29)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 1.7638,
+          "pred_std": 0.2874,
+          "y_corr": 4.8279
+        }
+      ]
+    },
+    {
+      "session_id": 9,
+      "backend_used": "local",
+      "hypothesis": "세션 9: 초기 2차 모델(M0)에 누락된 비선형 포화/교호작용 메커니즘을 탐색하며 예측 수율 6.44 극대화",
+      "rehearsal_summary": "총 52개 프로토콜 가상 리허설 완료 — 최고 예측 수율 6.44 @ [1.0, 0.0131, 0.6352], 최대 구조 충돌도 0.83 @ [0.3306, 0.9946, 0.3665] (순차 증거 E=0.0/40)",
+      "n_rehearsed": 52,
+      "selected": [
+        {
+          "x": [
+            1.0,
+            0.1797,
+            0.5098
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.38±0.17)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.3772,
+          "pred_std": 0.1735,
+          "y_corr": 6.1806
+        },
+        {
+          "x": [
+            1.0,
+            0.1149,
+            0.6272
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.41±0.13)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4131,
+          "pred_std": 0.1264,
+          "y_corr": 6.1814
+        },
+        {
+          "x": [
+            0.0005,
+            0.9812,
+            0.9757
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.46)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 0.4902,
+          "pred_std": 0.4618,
+          "y_corr": 1.8961
+        },
+        {
+          "x": [
+            0.01,
+            0.8764,
+            0.0688
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.45)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 0.2307,
+          "pred_std": 0.4462,
+          "y_corr": 1.5252
+        }
+      ]
+    },
+    {
+      "session_id": 10,
+      "backend_used": "local",
+      "hypothesis": "세션 10: 초기 2차 모델(M0)에 누락된 비선형 포화/교호작용 메커니즘을 탐색하며 예측 수율 6.43 극대화",
+      "rehearsal_summary": "총 52개 프로토콜 가상 리허설 완료 — 최고 예측 수율 6.43 @ [1.0, 0.0058, 0.6276], 최대 구조 충돌도 0.73 @ [0.6468, 0.4771, 0.528] (순차 증거 E=0.0/40)",
+      "n_rehearsed": 52,
+      "selected": [
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.5245
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.42±0.08)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4177,
+          "pred_std": 0.0782,
+          "y_corr": 6.3455
+        },
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.5602
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.43±0.06)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4298,
+          "pred_std": 0.063,
+          "y_corr": 6.2708
+        },
+        {
+          "x": [
+            0.3594,
+            0.5544,
+            0.5831
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.24)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 2.4145,
+          "pred_std": 0.2401,
+          "y_corr": 2.3463
+        },
+        {
+          "x": [
+            0.0105,
+            0.0272,
+            0.9773
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.39)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 1.5678,
+          "pred_std": 0.3865,
+          "y_corr": 1.5322
+        }
+      ]
+    },
+    {
+      "session_id": 11,
+      "backend_used": "local",
+      "hypothesis": "세션 11: 초기 2차 모델(M0)에 누락된 비선형 포화/교호작용 메커니즘을 탐색하며 예측 수율 6.42 극대화",
+      "rehearsal_summary": "총 52개 프로토콜 가상 리허설 완료 — 최고 예측 수율 6.42 @ [1.0, 0.0, 0.6338], 최대 구조 충돌도 0.91 @ [0.7829, 0.9129, 0.5624] (순차 증거 E=0.0/40)",
+      "n_rehearsed": 52,
+      "selected": [
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.7527
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.40±0.07)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.3961,
+          "pred_std": 0.0733,
+          "y_corr": 6.5342
+        },
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.7103
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.41±0.05)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4149,
+          "pred_std": 0.0535,
+          "y_corr": 6.481
+        },
+        {
+          "x": [
+            0.7026,
+            0.9893,
+            0.3094
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.41)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 3.7262,
+          "pred_std": 0.4054,
+          "y_corr": 3.9676
+        },
+        {
+          "x": [
+            0.7791,
+            0.9985,
+            0.6727
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.23)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 4.2332,
+          "pred_std": 0.2349,
+          "y_corr": 4.2716
+        }
+      ]
+    },
+    {
+      "session_id": 12,
+      "backend_used": "local",
+      "hypothesis": "세션 12: 초기 2차 모델(M0)에 누락된 비선형 포화/교호작용 메커니즘을 탐색하며 예측 수율 6.44 극대화",
+      "rehearsal_summary": "총 52개 프로토콜 가상 리허설 완료 — 최고 예측 수율 6.44 @ [1.0, 0.0, 0.7279], 최대 구조 충돌도 0.86 @ [0.6093, 0.0521, 0.5407] (순차 증거 E=0.5/40)",
+      "n_rehearsed": 52,
+      "selected": [
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.7955
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.41±0.08)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4147,
+          "pred_std": 0.0806,
+          "y_corr": 6.3226
+        },
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.7571
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.43±0.06)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4319,
+          "pred_std": 0.0612,
+          "y_corr": 6.3761
+        },
+        {
+          "x": [
+            0.6526,
+            0.2328,
+            0.4005
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.21)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 4.8876,
+          "pred_std": 0.2101,
+          "y_corr": 5.0648
+        },
+        {
+          "x": [
+            0.6134,
+            0.0574,
+            0.6417
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.22)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 4.7008,
+          "pred_std": 0.2153,
+          "y_corr": 4.6928
+        }
+      ]
+    },
+    {
+      "session_id": 13,
+      "backend_used": "local",
+      "hypothesis": "세션 13: 순차 증거 임계치 초과(E=87499.9)에 따라 의심 지점 재현 검증을 우선 수행해 이상치와 물리 결함을 구분",
+      "rehearsal_summary": "총 52개 프로토콜 가상 리허설 완료 — 최고 예측 수율 6.43 @ [1.0, 0.0, 0.6861], 최대 구조 충돌도 0.98 @ [0.3654, 0.7722, 0.9986] (순차 증거 E=87499.9/40)",
+      "n_rehearsed": 52,
+      "selected": [
+        {
+          "x": [
+            0.9613,
+            0.9616,
+            0.1871
+          ],
+          "slot_type": "replication",
+          "rationale": "Replication Gate 알람에 따른 재현성 검증 반복 실험 (이상치 vs 물리적 결함 판별)",
+          "pred_mean": 4.1067,
+          "pred_std": 0.112,
+          "y_corr": 4.0363
+        },
+        {
+          "x": [
+            0.9613,
+            0.9616,
+            0.1871
+          ],
+          "slot_type": "replication",
+          "rationale": "Replication Gate 알람에 따른 재현성 검증 반복 실험 (이상치 vs 물리적 결함 판별)",
+          "pred_mean": 4.1067,
+          "pred_std": 0.112,
+          "y_corr": 3.8579
+        },
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.6823
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.43±0.03)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4286,
+          "pred_std": 0.0304,
+          "y_corr": 6.3236
+        },
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.6468
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.43±0.03)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4291,
+          "pred_std": 0.0287,
+          "y_corr": 6.4348
+        }
+      ]
+    },
+    {
+      "session_id": 14,
+      "backend_used": "local",
+      "hypothesis": "세션 14: 채택된 메커니즘 ['hill_x1']을 반영한 상태에서 잔여 미설명 구조(충돌도 1.19) 점검 및 수율 최적화",
+      "rehearsal_summary": "총 52개 프로토콜 가상 리허설 완료 — 최고 예측 수율 6.42 @ [1.0, 0.0, 0.682], 최대 구조 충돌도 1.19 @ [0.185, 0.8775, 0.1368] (순차 증거 E=1.0/80)",
+      "n_rehearsed": 52,
+      "selected": [
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.7068
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.42±0.02)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4151,
+          "pred_std": 0.0242,
+          "y_corr": 6.3893
+        },
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.7421
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.41±0.03)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4113,
+          "pred_std": 0.0276,
+          "y_corr": 6.5274
+        },
+        {
+          "x": [
+            0.0178,
+            0.9941,
+            0.4046
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.10)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 1.8177,
+          "pred_std": 0.1047,
+          "y_corr": 1.7254
+        },
+        {
+          "x": [
+            0.1674,
+            0.9979,
+            0.7797
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.10)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 1.8711,
+          "pred_std": 0.1034,
+          "y_corr": 1.8678
+        }
+      ]
+    },
+    {
+      "session_id": 15,
+      "backend_used": "local",
+      "hypothesis": "세션 15: 채택된 메커니즘 ['hill_x1']을 반영한 상태에서 잔여 미설명 구조(충돌도 0.85) 점검 및 수율 최적화",
+      "rehearsal_summary": "총 52개 프로토콜 가상 리허설 완료 — 최고 예측 수율 6.41 @ [1.0, 0.0, 0.6261], 최대 구조 충돌도 0.85 @ [0.1626, 0.0728, 0.3553] (순차 증거 E=1.0/80)",
+      "n_rehearsed": 52,
+      "selected": [
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.7217
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.42±0.02)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4189,
+          "pred_std": 0.0234,
+          "y_corr": 6.3975
+        },
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.6803
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.42±0.02)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4194,
+          "pred_std": 0.0208,
+          "y_corr": 6.3911
+        },
+        {
+          "x": [
+            0.03,
+            0.0092,
+            0.6102
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.11)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 1.8965,
+          "pred_std": 0.1137,
+          "y_corr": 1.4586
+        },
+        {
+          "x": [
+            0.0158,
+            0.1001,
+            0.333
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.11)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 1.8025,
+          "pred_std": 0.1057,
+          "y_corr": 1.4645
+        }
+      ]
+    },
+    {
+      "session_id": 16,
+      "backend_used": "local",
+      "hypothesis": "세션 16: 채택된 메커니즘 ['hill_x1']을 반영한 상태에서 잔여 미설명 구조(충돌도 0.99) 점검 및 수율 최적화",
+      "rehearsal_summary": "총 52개 프로토콜 가상 리허설 완료 — 최고 예측 수율 6.42 @ [1.0, 0.0, 0.6674], 최대 구조 충돌도 0.99 @ [0.0727, 0.961, 0.5611] (순차 증거 E=0.0/80)",
+      "n_rehearsed": 52,
+      "selected": [
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.713
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.42±0.02)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4161,
+          "pred_std": 0.0215,
+          "y_corr": 6.3925
+        },
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.6759
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.42±0.02)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4162,
+          "pred_std": 0.0195,
+          "y_corr": 6.3754
+        },
+        {
+          "x": [
+            0.1068,
+            0.9497,
+            0.2234
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.07)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 1.6905,
+          "pred_std": 0.07,
+          "y_corr": 1.659
+        },
+        {
+          "x": [
+            0.0013,
+            0.9084,
+            0.6616
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.08)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 2.0703,
+          "pred_std": 0.0757,
+          "y_corr": 1.7131
+        }
+      ]
+    },
+    {
+      "session_id": 17,
+      "backend_used": "local",
+      "hypothesis": "세션 17: 채택된 메커니즘 ['hill_x1']을 반영한 상태에서 잔여 미설명 구조(충돌도 1.11) 점검 및 수율 최적화",
+      "rehearsal_summary": "총 52개 프로토콜 가상 리허설 완료 — 최고 예측 수율 6.41 @ [1.0, 0.0, 0.653], 최대 구조 충돌도 1.11 @ [0.9163, 0.9968, 0.0371] (순차 증거 E=0.0/80)",
+      "n_rehearsed": 52,
+      "selected": [
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.7295
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.41±0.02)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4106,
+          "pred_std": 0.0226,
+          "y_corr": 6.2866
+        },
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.7674
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.40±0.03)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4044,
+          "pred_std": 0.0283,
+          "y_corr": 6.2809
+        },
+        {
+          "x": [
+            0.2545,
+            0.7626,
+            0.0552
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.11)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 1.7218,
+          "pred_std": 0.1105,
+          "y_corr": -0.7159
+        },
+        {
+          "x": [
+            0.5378,
+            0.9943,
+            0.1559
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.10)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 2.6291,
+          "pred_std": 0.1033,
+          "y_corr": 2.557
+        }
+      ]
+    },
+    {
+      "session_id": 18,
+      "backend_used": "local",
+      "hypothesis": "세션 18: 채택된 메커니즘 ['hill_x1']을 반영한 상태에서 잔여 미설명 구조(충돌도 0.99) 점검 및 수율 최적화",
+      "rehearsal_summary": "총 52개 프로토콜 가상 리허설 완료 — 최고 예측 수율 6.40 @ [1.0, 0.0, 0.6926], 최대 구조 충돌도 0.99 @ [0.9978, 0.9289, 0.7226] (순차 증거 E=0.0/80)",
+      "n_rehearsed": 52,
+      "selected": [
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.6735
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.40±0.02)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4043,
+          "pred_std": 0.0195,
+          "y_corr": 6.3768
+        },
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.7089
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.40±0.02)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4021,
+          "pred_std": 0.0209,
+          "y_corr": 6.4592
+        },
+        {
+          "x": [
+            0.0171,
+            0.0181,
+            0.8241
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.08)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 1.6226,
+          "pred_std": 0.0754,
+          "y_corr": 1.5233
+        },
+        {
+          "x": [
+            0.2281,
+            0.9828,
+            0.4487
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.07)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 1.8161,
+          "pred_std": 0.0658,
+          "y_corr": 1.7414
+        }
+      ]
+    },
+    {
+      "session_id": 19,
+      "backend_used": "local",
+      "hypothesis": "세션 19: 채택된 메커니즘 ['hill_x1']을 반영한 상태에서 잔여 미설명 구조(충돌도 1.07) 점검 및 수율 최적화",
+      "rehearsal_summary": "총 52개 프로토콜 가상 리허설 완료 — 최고 예측 수율 6.40 @ [1.0, 0.0, 0.6193], 최대 구조 충돌도 1.07 @ [0.9145, 0.9507, 0.9263] (순차 증거 E=0.0/80)",
+      "n_rehearsed": 52,
+      "selected": [
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.6723
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.41±0.02)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.405,
+          "pred_std": 0.0181,
+          "y_corr": 9.5776
+        },
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.7106
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.40±0.02)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4028,
+          "pred_std": 0.0196,
+          "y_corr": 6.276
+        },
+        {
+          "x": [
+            0.9714,
+            0.9687,
+            0.8387
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.07)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 4.3633,
+          "pred_std": 0.0659,
+          "y_corr": 4.3987
+        },
+        {
+          "x": [
+            0.0043,
+            0.021,
+            0.148
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.11)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 1.2023,
+          "pred_std": 0.1062,
+          "y_corr": 1.2538
+        }
+      ]
+    },
+    {
+      "session_id": 20,
+      "backend_used": "local",
+      "hypothesis": "세션 20: 채택된 메커니즘 ['hill_x1']을 반영한 상태에서 잔여 미설명 구조(충돌도 0.56) 점검 및 수율 최적화",
+      "rehearsal_summary": "총 52개 프로토콜 가상 리허설 완료 — 최고 예측 수율 6.40 @ [1.0, 0.0, 0.6519], 최대 구조 충돌도 0.56 @ [0.9684, 0.7011, 0.1645] (순차 증거 E=2.4/80)",
+      "n_rehearsed": 52,
+      "selected": [
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.672
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.40±0.02)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.402,
+          "pred_std": 0.0187,
+          "y_corr": 6.5092
+        },
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.635
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.40±0.02)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4003,
+          "pred_std": 0.0196,
+          "y_corr": 6.495
+        },
+        {
+          "x": [
+            0.9814,
+            0.7296,
+            0.79
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.10)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 5.1615,
+          "pred_std": 0.0959,
+          "y_corr": 5.2426
+        },
+        {
+          "x": [
+            0.1792,
+            0.7459,
+            0.9915
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.10)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 2.0063,
+          "pred_std": 0.1049,
+          "y_corr": 2.0943
+        }
+      ]
+    },
+    {
+      "session_id": 21,
+      "backend_used": "local",
+      "hypothesis": "세션 21: 채택된 메커니즘 ['hill_x1']을 반영한 상태에서 잔여 미설명 구조(충돌도 0.98) 점검 및 수율 최적화",
+      "rehearsal_summary": "총 52개 프로토콜 가상 리허설 완료 — 최고 예측 수율 6.41 @ [1.0, 0.0, 0.6886], 최대 구조 충돌도 0.98 @ [0.9712, 0.945, 0.1294] (순차 증거 E=14.1/80)",
+      "n_rehearsed": 52,
+      "selected": [
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.6675
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.41±0.02)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4083,
+          "pred_std": 0.0179,
+          "y_corr": 6.3838
+        },
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.7025
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.41±0.02)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4065,
+          "pred_std": 0.0189,
+          "y_corr": 6.4667
+        },
+        {
+          "x": [
+            0.9992,
+            0.78,
+            0.3085
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.06)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 4.8714,
+          "pred_std": 0.063,
+          "y_corr": 4.9678
+        },
+        {
+          "x": [
+            0.9597,
+            0.8761,
+            0.0092
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.07)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 4.0267,
+          "pred_std": 0.0708,
+          "y_corr": 4.1411
+        }
+      ]
+    },
+    {
+      "session_id": 22,
+      "backend_used": "local",
+      "hypothesis": "세션 22: 순차 증거 임계치 초과(E=1475706.3)에 따라 의심 지점 재현 검증을 우선 수행해 이상치와 물리 결함을 구분",
+      "rehearsal_summary": "총 52개 프로토콜 가상 리허설 완료 — 최고 예측 수율 6.40 @ [1.0, 0.0, 0.758], 최대 구조 충돌도 0.68 @ [0.0179, 0.8896, 0.0402] (순차 증거 E=1475706.3/80)",
+      "n_rehearsed": 52,
+      "selected": [
+        {
+          "x": [
+            0.03,
+            0.0092,
+            0.6102
+          ],
+          "slot_type": "replication",
+          "rationale": "Replication Gate 알람에 따른 재현성 검증 반복 실험 (이상치 vs 물리적 결함 판별)",
+          "pred_mean": 1.6212,
+          "pred_std": 0.0539,
+          "y_corr": 1.5357
+        },
+        {
+          "x": [
+            0.03,
+            0.0092,
+            0.6102
+          ],
+          "slot_type": "replication",
+          "rationale": "Replication Gate 알람에 따른 재현성 검증 반복 실험 (이상치 vs 물리적 결함 판별)",
+          "pred_mean": 1.6212,
+          "pred_std": 0.0539,
+          "y_corr": 1.7151
+        },
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.6675
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.41±0.02)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4091,
+          "pred_std": 0.0169,
+          "y_corr": 6.3641
+        },
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.7043
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.41±0.02)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4072,
+          "pred_std": 0.018,
+          "y_corr": 6.4984
+        }
+      ]
+    },
+    {
+      "session_id": 23,
+      "backend_used": "local",
+      "hypothesis": "세션 23: 채택된 메커니즘 ['hill_x1', 'interaction_x1_x2']을 반영한 상태에서 잔여 미설명 구조(충돌도 0.04) 점검 및 수율 최적화",
+      "rehearsal_summary": "총 52개 프로토콜 가상 리허설 완료 — 최고 예측 수율 6.42 @ [1.0, 0.0, 0.7459], 최대 구조 충돌도 0.04 @ [0.1996, 0.6321, 0.1079] (순차 증거 E=1.0/160)",
+      "n_rehearsed": 52,
+      "selected": [
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.7909
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.42±0.02)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4165,
+          "pred_std": 0.0166,
+          "y_corr": 6.4446
+        },
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.8289
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.41±0.02)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.414,
+          "pred_std": 0.0184,
+          "y_corr": 8.3155
+        },
+        {
+          "x": [
+            0.6288,
+            0.6348,
+            0.1827
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.03)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 4.1659,
+          "pred_std": 0.0312,
+          "y_corr": 4.2267
+        },
+        {
+          "x": [
+            0.1278,
+            0.5019,
+            0.1476
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.04)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 1.8402,
+          "pred_std": 0.0351,
+          "y_corr": 1.6938
+        }
+      ]
+    },
+    {
+      "session_id": 24,
+      "backend_used": "local",
+      "hypothesis": "세션 24: 채택된 메커니즘 ['hill_x1', 'interaction_x1_x2']을 반영한 상태에서 잔여 미설명 구조(충돌도 0.03) 점검 및 수율 최적화",
+      "rehearsal_summary": "총 52개 프로토콜 가상 리허설 완료 — 최고 예측 수율 6.42 @ [1.0, 0.0, 0.7787], 최대 구조 충돌도 0.03 @ [0.885, 0.2578, 0.8842] (순차 증거 E=1.0/160)",
+      "n_rehearsed": 52,
+      "selected": [
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.7903
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.42±0.02)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4191,
+          "pred_std": 0.0165,
+          "y_corr": 6.4408
+        },
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.7551
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.42±0.02)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.419,
+          "pred_std": 0.0153,
+          "y_corr": 6.4654
+        },
+        {
+          "x": [
+            0.9263,
+            0.1644,
+            0.1464
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.03)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 5.8082,
+          "pred_std": 0.0325,
+          "y_corr": 5.6985
+        },
+        {
+          "x": [
+            0.4088,
+            0.2744,
+            0.127
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.03)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 2.3371,
+          "pred_std": 0.0321,
+          "y_corr": 2.3426
+        }
+      ]
+    },
+    {
+      "session_id": 25,
+      "backend_used": "local",
+      "hypothesis": "세션 25: 채택된 메커니즘 ['hill_x1', 'interaction_x1_x2']을 반영한 상태에서 잔여 미설명 구조(충돌도 0.03) 점검 및 수율 최적화",
+      "rehearsal_summary": "총 52개 프로토콜 가상 리허설 완료 — 최고 예측 수율 6.42 @ [1.0, 0.0, 0.835], 최대 구조 충돌도 0.03 @ [0.1236, 0.5961, 0.3389] (순차 증거 E=0.1/160)",
+      "n_rehearsed": 52,
+      "selected": [
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.799
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.42±0.02)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4216,
+          "pred_std": 0.016,
+          "y_corr": 6.367
+        },
+        {
+          "x": [
+            1.0,
+            0.0,
+            0.8366
+          ],
+          "slot_type": "optimization",
+          "rationale": "가상 리허설 최고 기대 수율 영역(예측 μ=6.42±0.02)에서 최적 조건을 정밀 탐색",
+          "pred_mean": 6.4193,
+          "pred_std": 0.0176,
+          "y_corr": 6.6075
+        },
+        {
+          "x": [
+            0.1422,
+            0.6018,
+            0.3708
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.03)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 2.0228,
+          "pred_std": 0.0324,
+          "y_corr": 2.1531
+        },
+        {
+          "x": [
+            0.6062,
+            0.6638,
+            0.3978
+          ],
+          "slot_type": "falsification",
+          "rationale": "후보 물리 구조 간 예측 충돌 및 잔차 불확실성(σ=0.03)이 큰 미탐색 사각지대를 타격해 현재 이론 반증 검증",
+          "pred_mean": 4.1031,
+          "pred_std": 0.0293,
+          "y_corr": 4.3081
+        }
+      ]
+    }
+  ]
+}

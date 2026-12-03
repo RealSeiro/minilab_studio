@@ -1,0 +1,103 @@
+{
+  "domain_id": "nature2021_organic_smiles",
+  "name": "Direct Arylation SMILES HTE (Shields et al. 2021)",
+  "version": 1,
+  "description": "Pd-catalyzed C-H direct arylation optimization over base, phosphine ligand, solvent SMILES, concentration, and temperature.",
+  "variables": [
+    {
+      "name": "Base_SMILES",
+      "kind": "smiles",
+      "low": 0.0,
+      "high": 1.0,
+      "choices": [
+        "O=C([O-])C.[K+]",
+        "O=C([O-])C(C)(C)C.[K+]",
+        "O=C([O-])[O-].[Cs+].[Cs+]",
+        "O=C([O-])C.[Cs+]"
+      ],
+      "unit": "",
+      "description": "Base SMILES structure",
+      "expected_direction": "unknown",
+      "default": "O=C([O-])C.[K+]"
+    },
+    {
+      "name": "Ligand_SMILES",
+      "kind": "smiles",
+      "low": 0.0,
+      "high": 1.0,
+      "choices": [
+        "CC(C)c1cc(C(C)C)c(-c2ccccc2P(C2CCCCC2)C2CCCCC2)c(C(C)C)c1",
+        "c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+        "CC(C)(C)P(C(C)(C)C)c1ccc(N(C)C)cc1",
+        "CN(C)c1ccccc1P(C1CCCCC1)C1CCCCC1"
+      ],
+      "unit": "",
+      "description": "Phosphine ligand SMILES",
+      "expected_direction": "unknown",
+      "default": "CC(C)c1cc(C(C)C)c(-c2ccccc2P(C2CCCCC2)C2CCCCC2)c(C(C)C)c1"
+    },
+    {
+      "name": "Solvent_SMILES",
+      "kind": "smiles",
+      "low": 0.0,
+      "high": 1.0,
+      "choices": [
+        "CC(=O)N(C)C",
+        "CC(=O)N(C)C",
+        "Cc1ccccc1",
+        "O=CN(C)C"
+      ],
+      "unit": "",
+      "description": "Reaction solvent SMILES",
+      "expected_direction": "unknown",
+      "default": "CC(=O)N(C)C"
+    },
+    {
+      "name": "Concentration",
+      "kind": "continuous",
+      "low": 0.05,
+      "high": 0.2,
+      "choices": [],
+      "unit": "M",
+      "description": "Substrate concentration",
+      "expected_direction": "saturation",
+      "default": 0.12
+    },
+    {
+      "name": "Temp_C",
+      "kind": "continuous",
+      "low": 90.0,
+      "high": 130.0,
+      "choices": [],
+      "unit": "C",
+      "description": "Reaction temperature",
+      "expected_direction": "positive",
+      "default": 110.0
+    }
+  ],
+  "objectives": [
+    {
+      "name": "Yield",
+      "direction": "maximize",
+      "target_value": null,
+      "unit": "%",
+      "range_low": 0.0,
+      "range_high": 100.0,
+      "weight": 1.0
+    }
+  ],
+  "constraints": [],
+  "safety_limits": [
+    {
+      "variable": "Temp_C",
+      "min_safe": 20.0,
+      "max_safe": 150.0,
+      "message": "Solvent boiling/overpressure threshold > 150 C",
+      "severity": "warn"
+    }
+  ],
+  "metadata": {
+    "is_example": true,
+    "has_simulator": true
+  }
+}

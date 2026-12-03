@@ -1,0 +1,812 @@
+{
+  "n_datasets": 10,
+  "datasets": [
+    {
+      "dataset_id": "direct_arylation_nature2021",
+      "name": "Shields et al. 2021 Direct Arylation (Real HTE)",
+      "citation": "Shields et al., Nature 2021",
+      "n_rows": 800,
+      "dim": 5,
+      "regression": [
+        {
+          "n_train": 10,
+          "GP_Matern": {
+            "rmse": 25.4428,
+            "nll": 4.9056,
+            "ci90_coverage": 0.847
+          },
+          "RandomForest": {
+            "rmse": 22.5684,
+            "nll": 5.0987,
+            "ci90_coverage": 0.777
+          },
+          "LabWorld_v3": {
+            "rmse": 25.8537,
+            "nll": 5.031,
+            "ci90_coverage": 0.753
+          },
+          "LabWorld_v4": {
+            "rmse": 23.5162,
+            "nll": 5.1972,
+            "ci90_coverage": 0.863
+          }
+        },
+        {
+          "n_train": 20,
+          "GP_Matern": {
+            "rmse": 25.8264,
+            "nll": 4.7588,
+            "ci90_coverage": 0.857
+          },
+          "RandomForest": {
+            "rmse": 21.444,
+            "nll": 4.623,
+            "ci90_coverage": 0.84
+          },
+          "LabWorld_v3": {
+            "rmse": 25.5023,
+            "nll": 4.8104,
+            "ci90_coverage": 0.863
+          },
+          "LabWorld_v4": {
+            "rmse": 24.4129,
+            "nll": 4.7315,
+            "ci90_coverage": 0.903
+          }
+        },
+        {
+          "n_train": 40,
+          "GP_Matern": {
+            "rmse": 25.5347,
+            "nll": 4.713,
+            "ci90_coverage": 0.863
+          },
+          "RandomForest": {
+            "rmse": 20.5968,
+            "nll": 5.0469,
+            "ci90_coverage": 0.81
+          },
+          "LabWorld_v3": {
+            "rmse": 25.5529,
+            "nll": 4.8302,
+            "ci90_coverage": 0.873
+          },
+          "LabWorld_v4": {
+            "rmse": 21.3274,
+            "nll": 4.4639,
+            "ci90_coverage": 0.92
+          }
+        }
+      ],
+      "sequential_regret": {
+        "budget": 20,
+        "random_mean_regret": 19.9567,
+        "labworld_v4_mean_regret": 18.0767
+      }
+    },
+    {
+      "dataset_id": "olympus_benzylation",
+      "name": "Real Public (olympus_benzylation)",
+      "citation": "Hase et al. Olympus Benchmark (MIT): Benzylation",
+      "n_rows": 73,
+      "dim": 4,
+      "regression": [
+        {
+          "n_train": 10,
+          "GP_Matern": {
+            "rmse": 1.0568,
+            "nll": 1.3988,
+            "ci90_coverage": 0.831
+          },
+          "RandomForest": {
+            "rmse": 1.5648,
+            "nll": 1.9725,
+            "ci90_coverage": 0.794
+          },
+          "LabWorld_v3": {
+            "rmse": 1.1391,
+            "nll": 1.4572,
+            "ci90_coverage": 0.915
+          },
+          "LabWorld_v4": {
+            "rmse": 0.9962,
+            "nll": 1.4958,
+            "ci90_coverage": 0.868
+          }
+        },
+        {
+          "n_train": 20,
+          "GP_Matern": {
+            "rmse": 0.8481,
+            "nll": 1.2502,
+            "ci90_coverage": 0.818
+          },
+          "RandomForest": {
+            "rmse": 1.2238,
+            "nll": 2.0456,
+            "ci90_coverage": 0.818
+          },
+          "LabWorld_v3": {
+            "rmse": 0.9565,
+            "nll": 1.3077,
+            "ci90_coverage": 0.931
+          },
+          "LabWorld_v4": {
+            "rmse": 1.0064,
+            "nll": 1.3121,
+            "ci90_coverage": 0.805
+          }
+        },
+        {
+          "n_train": 40,
+          "GP_Matern": {
+            "rmse": 0.8096,
+            "nll": 0.9581,
+            "ci90_coverage": 0.869
+          },
+          "RandomForest": {
+            "rmse": 1.1173,
+            "nll": 2.3891,
+            "ci90_coverage": 0.798
+          },
+          "LabWorld_v3": {
+            "rmse": 0.9946,
+            "nll": 1.4255,
+            "ci90_coverage": 0.838
+          },
+          "LabWorld_v4": {
+            "rmse": 0.7402,
+            "nll": 1.0265,
+            "ci90_coverage": 0.899
+          }
+        }
+      ],
+      "sequential_regret": {
+        "budget": 20,
+        "random_mean_regret": 0.2,
+        "labworld_v4_mean_regret": 0.0
+      }
+    },
+    {
+      "dataset_id": "olympus_fullerenes",
+      "name": "Real Public (olympus_fullerenes)",
+      "citation": "Hase et al. Olympus Benchmark (MIT): Fullerenes OPV",
+      "n_rows": 246,
+      "dim": 3,
+      "regression": [
+        {
+          "n_train": 10,
+          "GP_Matern": {
+            "rmse": 0.0949,
+            "nll": -0.9696,
+            "ci90_coverage": 0.863
+          },
+          "RandomForest": {
+            "rmse": 0.1085,
+            "nll": -0.5619,
+            "ci90_coverage": 0.717
+          },
+          "LabWorld_v3": {
+            "rmse": 0.0913,
+            "nll": -1.0137,
+            "ci90_coverage": 0.877
+          },
+          "LabWorld_v4": {
+            "rmse": 0.0953,
+            "nll": -0.9671,
+            "ci90_coverage": 0.933
+          }
+        },
+        {
+          "n_train": 20,
+          "GP_Matern": {
+            "rmse": 0.0643,
+            "nll": -0.8554,
+            "ci90_coverage": 0.9
+          },
+          "RandomForest": {
+            "rmse": 0.0897,
+            "nll": 0.491,
+            "ci90_coverage": 0.657
+          },
+          "LabWorld_v3": {
+            "rmse": 0.0647,
+            "nll": -1.3568,
+            "ci90_coverage": 0.933
+          },
+          "LabWorld_v4": {
+            "rmse": 0.0749,
+            "nll": -1.1761,
+            "ci90_coverage": 0.913
+          }
+        },
+        {
+          "n_train": 40,
+          "GP_Matern": {
+            "rmse": 0.0398,
+            "nll": 7.9898,
+            "ci90_coverage": 0.853
+          },
+          "RandomForest": {
+            "rmse": 0.0732,
+            "nll": -0.2927,
+            "ci90_coverage": 0.813
+          },
+          "LabWorld_v3": {
+            "rmse": 0.0454,
+            "nll": -1.6677,
+            "ci90_coverage": 0.923
+          },
+          "LabWorld_v4": {
+            "rmse": 0.0419,
+            "nll": -1.7876,
+            "ci90_coverage": 0.94
+          }
+        }
+      ],
+      "sequential_regret": {
+        "budget": 20,
+        "random_mean_regret": 0.0038,
+        "labworld_v4_mean_regret": 0.0044
+      }
+    },
+    {
+      "dataset_id": "olympus_alkox",
+      "name": "Real Public (olympus_alkox)",
+      "citation": "Hase et al. Olympus Benchmark (MIT): Alkoxylation",
+      "n_rows": 208,
+      "dim": 4,
+      "regression": [
+        {
+          "n_train": 10,
+          "GP_Matern": {
+            "rmse": 16.4858,
+            "nll": 55.8862,
+            "ci90_coverage": 0.63
+          },
+          "RandomForest": {
+            "rmse": 16.921,
+            "nll": 12.664,
+            "ci90_coverage": 0.687
+          },
+          "LabWorld_v3": {
+            "rmse": 16.6322,
+            "nll": 6.1423,
+            "ci90_coverage": 0.86
+          },
+          "LabWorld_v4": {
+            "rmse": 16.3854,
+            "nll": 9.4408,
+            "ci90_coverage": 0.817
+          }
+        },
+        {
+          "n_train": 20,
+          "GP_Matern": {
+            "rmse": 17.5505,
+            "nll": 8.12,
+            "ci90_coverage": 0.737
+          },
+          "RandomForest": {
+            "rmse": 17.166,
+            "nll": 11.7395,
+            "ci90_coverage": 0.677
+          },
+          "LabWorld_v3": {
+            "rmse": 17.6397,
+            "nll": 9.8495,
+            "ci90_coverage": 0.783
+          },
+          "LabWorld_v4": {
+            "rmse": 17.2043,
+            "nll": 9.9959,
+            "ci90_coverage": 0.763
+          }
+        },
+        {
+          "n_train": 40,
+          "GP_Matern": {
+            "rmse": 14.5,
+            "nll": 4.6406,
+            "ci90_coverage": 0.88
+          },
+          "RandomForest": {
+            "rmse": 15.275,
+            "nll": 7.3071,
+            "ci90_coverage": 0.763
+          },
+          "LabWorld_v3": {
+            "rmse": 14.1247,
+            "nll": 4.741,
+            "ci90_coverage": 0.843
+          },
+          "LabWorld_v4": {
+            "rmse": 13.5328,
+            "nll": 5.4949,
+            "ci90_coverage": 0.867
+          }
+        }
+      ],
+      "sequential_regret": {
+        "budget": 20,
+        "random_mean_regret": 55.3268,
+        "labworld_v4_mean_regret": 59.3747
+      }
+    },
+    {
+      "dataset_id": "olympus_hplc",
+      "name": "Real Public (olympus_hplc)",
+      "citation": "Hase et al. Olympus Benchmark (MIT): HPLC",
+      "n_rows": 800,
+      "dim": 6,
+      "regression": [
+        {
+          "n_train": 10,
+          "GP_Matern": {
+            "rmse": 492.5723,
+            "nll": 8.0021,
+            "ci90_coverage": 0.857
+          },
+          "RandomForest": {
+            "rmse": 514.1828,
+            "nll": 9.6727,
+            "ci90_coverage": 0.717
+          },
+          "LabWorld_v3": {
+            "rmse": 514.2067,
+            "nll": 7.9313,
+            "ci90_coverage": 0.833
+          },
+          "LabWorld_v4": {
+            "rmse": 528.1114,
+            "nll": 8.2095,
+            "ci90_coverage": 0.87
+          }
+        },
+        {
+          "n_train": 20,
+          "GP_Matern": {
+            "rmse": 480.3315,
+            "nll": 7.726,
+            "ci90_coverage": 0.903
+          },
+          "RandomForest": {
+            "rmse": 431.4371,
+            "nll": 7.5333,
+            "ci90_coverage": 0.903
+          },
+          "LabWorld_v3": {
+            "rmse": 440.4613,
+            "nll": 7.5636,
+            "ci90_coverage": 0.887
+          },
+          "LabWorld_v4": {
+            "rmse": 425.3395,
+            "nll": 7.476,
+            "ci90_coverage": 0.95
+          }
+        },
+        {
+          "n_train": 40,
+          "GP_Matern": {
+            "rmse": 418.7921,
+            "nll": 7.5755,
+            "ci90_coverage": 0.91
+          },
+          "RandomForest": {
+            "rmse": 393.4537,
+            "nll": 7.0531,
+            "ci90_coverage": 0.917
+          },
+          "LabWorld_v3": {
+            "rmse": 377.2693,
+            "nll": 7.3317,
+            "ci90_coverage": 0.897
+          },
+          "LabWorld_v4": {
+            "rmse": 356.6628,
+            "nll": 7.0855,
+            "ci90_coverage": 0.943
+          }
+        }
+      ],
+      "sequential_regret": {
+        "budget": 20,
+        "random_mean_regret": 580.7587,
+        "labworld_v4_mean_regret": 998.0197
+      }
+    },
+    {
+      "dataset_id": "olympus_snar",
+      "name": "Real Public (olympus_snar)",
+      "citation": "Hase et al. Olympus Benchmark (MIT): SnAr",
+      "n_rows": 66,
+      "dim": 4,
+      "regression": [
+        {
+          "n_train": 10,
+          "GP_Matern": {
+            "rmse": 0.2519,
+            "nll": -0.5679,
+            "ci90_coverage": 0.762
+          },
+          "RandomForest": {
+            "rmse": 0.3502,
+            "nll": 0.2969,
+            "ci90_coverage": 0.929
+          },
+          "LabWorld_v3": {
+            "rmse": 0.2337,
+            "nll": 0.2657,
+            "ci90_coverage": 0.905
+          },
+          "LabWorld_v4": {
+            "rmse": 0.2757,
+            "nll": 1.8515,
+            "ci90_coverage": 0.881
+          }
+        },
+        {
+          "n_train": 20,
+          "GP_Matern": {
+            "rmse": 0.1944,
+            "nll": -1.3766,
+            "ci90_coverage": 0.79
+          },
+          "RandomForest": {
+            "rmse": 0.3143,
+            "nll": -0.3379,
+            "ci90_coverage": 0.913
+          },
+          "LabWorld_v3": {
+            "rmse": 0.2419,
+            "nll": 0.9355,
+            "ci90_coverage": 0.913
+          },
+          "LabWorld_v4": {
+            "rmse": 0.2284,
+            "nll": -0.1091,
+            "ci90_coverage": 0.877
+          }
+        }
+      ],
+      "sequential_regret": {
+        "budget": 20,
+        "random_mean_regret": 0.0367,
+        "labworld_v4_mean_regret": 0.0
+      }
+    },
+    {
+      "dataset_id": "olympus_crossed_barrel",
+      "name": "Real Public (olympus_crossed_barrel)",
+      "citation": "Gongora et al. 2020 / Olympus (MIT): Crossed-Barrel 3D Print",
+      "n_rows": 600,
+      "dim": 4,
+      "regression": [
+        {
+          "n_train": 10,
+          "GP_Matern": {
+            "rmse": 10.8243,
+            "nll": 4.0681,
+            "ci90_coverage": 0.82
+          },
+          "RandomForest": {
+            "rmse": 10.6015,
+            "nll": 4.3022,
+            "ci90_coverage": 0.703
+          },
+          "LabWorld_v3": {
+            "rmse": 11.6324,
+            "nll": 4.6703,
+            "ci90_coverage": 0.737
+          },
+          "LabWorld_v4": {
+            "rmse": 11.266,
+            "nll": 4.0502,
+            "ci90_coverage": 0.913
+          }
+        },
+        {
+          "n_train": 20,
+          "GP_Matern": {
+            "rmse": 10.5159,
+            "nll": 3.774,
+            "ci90_coverage": 0.857
+          },
+          "RandomForest": {
+            "rmse": 9.4542,
+            "nll": 3.8275,
+            "ci90_coverage": 0.807
+          },
+          "LabWorld_v3": {
+            "rmse": 10.2345,
+            "nll": 3.8667,
+            "ci90_coverage": 0.813
+          },
+          "LabWorld_v4": {
+            "rmse": 9.8345,
+            "nll": 3.7115,
+            "ci90_coverage": 0.883
+          }
+        },
+        {
+          "n_train": 40,
+          "GP_Matern": {
+            "rmse": 7.6396,
+            "nll": 3.453,
+            "ci90_coverage": 0.883
+          },
+          "RandomForest": {
+            "rmse": 8.6033,
+            "nll": 3.7322,
+            "ci90_coverage": 0.783
+          },
+          "LabWorld_v3": {
+            "rmse": 7.878,
+            "nll": 3.5026,
+            "ci90_coverage": 0.883
+          },
+          "LabWorld_v4": {
+            "rmse": 7.9589,
+            "nll": 3.4867,
+            "ci90_coverage": 0.887
+          }
+        }
+      ],
+      "sequential_regret": {
+        "budget": 20,
+        "random_mean_regret": 10.8011,
+        "labworld_v4_mean_regret": 6.925
+      }
+    },
+    {
+      "dataset_id": "olympus_perovskites",
+      "name": "Real Public (olympus_perovskites)",
+      "citation": "Olympus Benchmark (MIT): Halide Perovskites",
+      "n_rows": 191,
+      "dim": 3,
+      "regression": [
+        {
+          "n_train": 10,
+          "GP_Matern": {
+            "rmse": 0.8226,
+            "nll": 652.1255,
+            "ci90_coverage": 0.83
+          },
+          "RandomForest": {
+            "rmse": 0.7668,
+            "nll": 1.9591,
+            "ci90_coverage": 0.743
+          },
+          "LabWorld_v3": {
+            "rmse": 1.2011,
+            "nll": 2.1961,
+            "ci90_coverage": 0.773
+          },
+          "LabWorld_v4": {
+            "rmse": 0.9101,
+            "nll": 1.531,
+            "ci90_coverage": 0.913
+          }
+        },
+        {
+          "n_train": 20,
+          "GP_Matern": {
+            "rmse": 0.5679,
+            "nll": 652.2718,
+            "ci90_coverage": 0.81
+          },
+          "RandomForest": {
+            "rmse": 0.5814,
+            "nll": 1.5997,
+            "ci90_coverage": 0.633
+          },
+          "LabWorld_v3": {
+            "rmse": 1.3355,
+            "nll": 1.8287,
+            "ci90_coverage": 0.79
+          },
+          "LabWorld_v4": {
+            "rmse": 0.7172,
+            "nll": 1.1128,
+            "ci90_coverage": 0.947
+          }
+        },
+        {
+          "n_train": 40,
+          "GP_Matern": {
+            "rmse": 0.462,
+            "nll": 0.8482,
+            "ci90_coverage": 0.87
+          },
+          "RandomForest": {
+            "rmse": 0.4815,
+            "nll": 1.7003,
+            "ci90_coverage": 0.577
+          },
+          "LabWorld_v3": {
+            "rmse": 1.1995,
+            "nll": 1.6355,
+            "ci90_coverage": 0.953
+          },
+          "LabWorld_v4": {
+            "rmse": 0.5064,
+            "nll": 0.8132,
+            "ci90_coverage": 0.88
+          }
+        }
+      ],
+      "sequential_regret": {
+        "budget": 20,
+        "random_mean_regret": 0.663,
+        "labworld_v4_mean_regret": 0.4771
+      }
+    },
+    {
+      "dataset_id": "olympus_photo_pce10",
+      "name": "Real Public (olympus_photo_pce10)",
+      "citation": "Olympus Benchmark (MIT): OPV PCE10",
+      "n_rows": 800,
+      "dim": 4,
+      "regression": [
+        {
+          "n_train": 10,
+          "GP_Matern": {
+            "rmse": 0.1221,
+            "nll": -0.6213,
+            "ci90_coverage": 0.853
+          },
+          "RandomForest": {
+            "rmse": 0.1102,
+            "nll": -0.4369,
+            "ci90_coverage": 0.74
+          },
+          "LabWorld_v3": {
+            "rmse": 0.1152,
+            "nll": -0.2983,
+            "ci90_coverage": 0.757
+          },
+          "LabWorld_v4": {
+            "rmse": 0.1144,
+            "nll": -0.715,
+            "ci90_coverage": 0.967
+          }
+        },
+        {
+          "n_train": 20,
+          "GP_Matern": {
+            "rmse": 0.0899,
+            "nll": -0.4372,
+            "ci90_coverage": 0.717
+          },
+          "RandomForest": {
+            "rmse": 0.1162,
+            "nll": -0.9052,
+            "ci90_coverage": 0.85
+          },
+          "LabWorld_v3": {
+            "rmse": 0.0984,
+            "nll": -0.9027,
+            "ci90_coverage": 0.813
+          },
+          "LabWorld_v4": {
+            "rmse": 0.0949,
+            "nll": -1.0878,
+            "ci90_coverage": 0.837
+          }
+        },
+        {
+          "n_train": 40,
+          "GP_Matern": {
+            "rmse": 0.0682,
+            "nll": -1.2459,
+            "ci90_coverage": 0.89
+          },
+          "RandomForest": {
+            "rmse": 0.095,
+            "nll": -1.1737,
+            "ci90_coverage": 0.89
+          },
+          "LabWorld_v3": {
+            "rmse": 0.072,
+            "nll": -1.1716,
+            "ci90_coverage": 0.863
+          },
+          "LabWorld_v4": {
+            "rmse": 0.0698,
+            "nll": -1.394,
+            "ci90_coverage": 0.9
+          }
+        }
+      ],
+      "sequential_regret": {
+        "budget": 20,
+        "random_mean_regret": 0.349,
+        "labworld_v4_mean_regret": 0.2856
+      }
+    },
+    {
+      "dataset_id": "olympus_p3ht",
+      "name": "Real Public (olympus_p3ht)",
+      "citation": "Bash et al. 2021 / Olympus (MIT): P3HT/CNT",
+      "n_rows": 177,
+      "dim": 5,
+      "regression": [
+        {
+          "n_train": 10,
+          "GP_Matern": {
+            "rmse": 195.0491,
+            "nll": 6.7428,
+            "ci90_coverage": 0.897
+          },
+          "RandomForest": {
+            "rmse": 173.8243,
+            "nll": 6.4693,
+            "ci90_coverage": 0.877
+          },
+          "LabWorld_v3": {
+            "rmse": 143.5256,
+            "nll": 6.5583,
+            "ci90_coverage": 0.82
+          },
+          "LabWorld_v4": {
+            "rmse": 158.3363,
+            "nll": 6.3584,
+            "ci90_coverage": 0.993
+          }
+        },
+        {
+          "n_train": 20,
+          "GP_Matern": {
+            "rmse": 165.5345,
+            "nll": 6.5559,
+            "ci90_coverage": 0.89
+          },
+          "RandomForest": {
+            "rmse": 146.6173,
+            "nll": 6.2422,
+            "ci90_coverage": 0.893
+          },
+          "LabWorld_v3": {
+            "rmse": 143.5405,
+            "nll": 6.4188,
+            "ci90_coverage": 0.937
+          },
+          "LabWorld_v4": {
+            "rmse": 128.3129,
+            "nll": 6.1271,
+            "ci90_coverage": 0.937
+          }
+        },
+        {
+          "n_train": 40,
+          "GP_Matern": {
+            "rmse": 142.7077,
+            "nll": 6.41,
+            "ci90_coverage": 0.863
+          },
+          "RandomForest": {
+            "rmse": 137.832,
+            "nll": 6.1053,
+            "ci90_coverage": 0.857
+          },
+          "LabWorld_v3": {
+            "rmse": 139.0561,
+            "nll": 6.3921,
+            "ci90_coverage": 0.923
+          },
+          "LabWorld_v4": {
+            "rmse": 134.9621,
+            "nll": 6.1743,
+            "ci90_coverage": 0.907
+          }
+        }
+      ],
+      "sequential_regret": {
+        "budget": 20,
+        "random_mean_regret": 33.2157,
+        "labworld_v4_mean_regret": 66.4314
+      }
+    }
+  ]
+}

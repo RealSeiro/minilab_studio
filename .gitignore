@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Env & Secrets
+.env
+.env.*
+
+# Runtime / Local DB / Large Checkpoints
+*.sqlite
+*.sqlite3
+*.db
+checkpoints*/
+*.bin
+*.safetensors
+*.gguf
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

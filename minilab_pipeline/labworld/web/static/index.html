@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiniLab Full Pipeline — Autonomous Laboratory OS</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #dce4f0;
+      --text: #0f172a;
+      --muted: #52627a;
+      --accent: #0f62fe;
+      --accent-soft: #e8f0ff;
+      --ok: #0e7c59;
+      --ok-soft: #e6f7f1;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --bad: #b91c1c;
+      --bad-soft: #fee2e2;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: "Pretendard", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .pill.ok { background: var(--ok-soft); color: var(--ok); }
+    .pill.warn { background: var(--warn-soft); color: var(--warn); }
+    .pill.bad { background: var(--bad-soft); color: var(--bad); }
+    .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    select, button, input, textarea {
+      font-family: inherit; font-size: 13px; border: 1px solid var(--border);
+      border-radius: 7px; padding: 6px 10px; background: var(--surface); color: var(--text);
+    }
+    button { cursor: pointer; font-weight: 600; transition: background 0.15s; }
+    button:hover { background: var(--surface-2); }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button.primary:hover { background: #0b50d0; }
+    button.ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+    button.bad { background: var(--bad); color: #fff; border-color: var(--bad); }
+    button.sm { padding: 4px 8px; font-size: 12px; }
+
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 12px;
+      padding: 12px;
+      min-height: 0;
+    }
+    @media (max-width: 1050px) {
+      .workspace { grid-template-columns: 1fr; overflow-y: auto; }
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .panel-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* Chat Copilot Column */
+    .chat-feed {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg {
+      max-width: 94%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.48;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .msg.user { align-self: flex-end; background: var(--accent); color: #fff; }
+    .msg.bot { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--border); }
+    .msg .meta { font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+
+    .approval-card {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin: 4px 0;
+      font-size: 12.5px;
+    }
+    .approval-card .title { font-weight: 700; color: #92400e; margin-bottom: 4px; }
+    .approval-actions { display: flex; gap: 8px; margin-top: 8px; }
+
+    .quick-chips {
+      padding: 6px 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: var(--surface-2);
+    }
+    .chip {
+      font-size: 11.5px; padding: 4px 8px; border-radius: 999px;
+      border: 1px solid var(--border); background: #fff; cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .chat-input {
+      display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--border);
+    }
+    .chat-input input { flex: 1; }
+
+    /* Right Evidence Tabs */
+    .tabs {
+      display: flex; gap: 4px; padding: 8px 12px 0 12px;
+      background: var(--surface-2); border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      border: 1px solid transparent; border-bottom: none;
+      border-radius: 8px 8px 0 0; padding: 7px 14px; background: transparent;
+      color: var(--muted); font-size: 13px;
+    }
+    .tab-btn.active {
+      background: var(--surface); color: var(--accent);
+      border-color: var(--border); margin-bottom: -1px; padding-bottom: 8px;
+    }
+    .tab-body { flex: 1; overflow-y: auto; padding: 14px; display: none; }
+    .tab-body.active { display: block; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 1250px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      border: 1px solid var(--border); border-radius: 9px; padding: 12px;
+      background: var(--surface);
+      margin-bottom: 12px;
+    }
+    .card h4 { margin: 0 0 8px 0; font-size: 13px; color: var(--text); }
+    .field-row {
+      display: grid; grid-template-columns: 150px 1fr 75px; gap: 8px;
+      align-items: center; margin-bottom: 8px; font-size: 12.5px;
+    }
+    .field-row label { font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+    .field-row .unit { font-size: 11px; color: var(--muted); text-align: right; }
+
+    .kpi-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .kpi {
+      flex: 1; min-width: 135px; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px;
+    }
+    .kpi .label { font-size: 11px; color: var(--muted); }
+    .kpi .val { font-size: 17px; font-weight: 700; margin-top: 2px; font-family: var(--mono); }
+
+    canvas { width: 100%; height: 170px; display: block; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+    iframe.plr-frame {
+      width: 100%; height: 470px; border: 1px solid var(--border);
+      border-radius: 8px; background: #0f172a;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+    th { background: var(--surface-2); color: var(--muted); font-weight: 600; }
+    pre.code {
+      background: #0f172a; color: #e2e8f0; padding: 10px; border-radius: 8px;
+      font-family: var(--mono); font-size: 11.5px; overflow-x: auto; max-height: 220px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+      display: none; align-items: center; justify-content: center; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 12px; width: min(640px, 94vw);
+      max-height: 88vh; overflow-y: auto; padding: 18px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+    }
+    .modal h3 { margin-top: 0; font-size: 16px; }
+    .modal textarea { width: 100%; min-height: 110px; font-family: var(--mono); font-size: 12px; }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>MiniLab Full Pipeline</span>
+      <span class="pill" id="brain-pill">Brain: Checking...</span>
+      <span class="pill ok" id="obs-pill">0 obs</span>
+    </div>
+    <div class="toolbar">
+      <select id="domain-select" aria-label="Active Domain"></select>
+      <button onclick="openModal('modal-domain')">+ New Domain</button>
+      <button onclick="openModal('modal-csv')">CSV Import</button>
+      <button onclick="openRecordModal('')">Record Result</button>
+      <button onclick="openReportModal()">Lab Notebook</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- Left: Research Copilot Chat -->
+    <section class="panel">
+      <div class="panel-head">
+        <span>AI Research Copilot (Human-in-the-Loop)</span>
+        <span style="font-size:11px;color:var(--muted)" id="domain-sub">...</span>
+      </div>
+      <div class="chat-feed" id="chat-feed">
+        <div class="msg bot">
+          <div class="meta">LabWorld Copilot</div>
+          안녕하세요! 어떤 도메인의 실험이든 자연어로 질문하거나 조건 리허설, 다음 실험 제안, 로봇 실행 승인 요청, 실측 결과 입력을 도와드립니다.
+        </div>
+      </div>
+      <div id="approval-dock" style="padding:0 12px;"></div>
+      <div class="quick-chips">
+        <span class="chip" onclick="sendQuick('현재 실험실 상태 요약해줘')">상태 요약</span>
+        <span class="chip" onclick="sendQuick('다음 실험 3개 추천해줘')">다음 실험 3개 제안</span>
+        <span class="chip" onclick="sendQuick('현재 입력 조건으로 가상 리허설 해줘')">가상 리허설</span>
+        <span class="chip" onclick="sendQuick('왜 이 예측이 나왔는지 메커니즘 설명해줘')">근거 설명</span>
+        <span class="chip" onclick="sendQuick('현재 조건을 PyLabRobot 로봇으로 실행해줘')">로봇 실행 요청</span>
+        <span class="chip" onclick="sendQuick('실험 노트 리포트 생성해줘')">리포트</span>
+      </div>
+      <div class="chat-input">
+        <input id="chat-input" type="text" placeholder="자연어로 요청하세요 (예: 촉매 농도 0.15로 리허설, 새 도메인 만들기...)" onkeydown="if(event.key==='Enter') sendChat()" />
+        <button class="primary" onclick="sendChat()">전송</button>
+      </div>
+    </section>
+
+    <!-- Right: 3 Clinical Evidence Tabs -->
+    <section class="panel">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('tab-rehearsal', this)">1. Rehearsal &amp; Design</button>
+        <button class="tab-btn" onclick="switchTab('tab-robot', this)">2. Robot (PyLabRobot)</button>
+        <button class="tab-btn" onclick="switchTab('tab-honesty', this)">3. Data, Honesty &amp; Audit</button>
+      </div>
+
+      <!-- Tab 1: Rehearsal -->
+      <div class="tab-body active" id="tab-rehearsal">
+        <div class="grid-2">
+          <div class="card">
+            <h4>Experimental Conditions</h4>
+            <div id="dynamic-inputs"></div>
+            <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+              <button class="primary sm" onclick="triggerRehearse()">Rehearse</button>
+              <button class="sm" onclick="proposeToInputs()">Propose Best #1</button>
+              <button class="ok sm" onclick="requestApprovalFromInputs('human')">Queue Human Run</button>
+            </div>
+          </div>
+          <div class="card">
+            <h4>World Model v4 Prediction &amp; Honesty</h4>
+            <div class="kpi-row" id="rehearsal-kpis"></div>
+            <div id="rehearsal-verdict" style="font-size:12.5px;margin-bottom:8px;"></div>
+            <div id="rehearsal-warnings" style="font-size:12px;color:var(--warn);"></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h4>Objective Prediction &amp; 90% Conformal CI</h4>
+            <canvas id="chart-ci"></canvas>
+          </div>
+          <div class="card">
+            <h4>Counterfactual Feature Attribution</h4>
+            <canvas id="chart-attr"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Robot & Embedded PyLabRobot -->
+      <div class="tab-body" id="tab-robot">
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div>
+              <h4 style="margin-bottom:2px;">Execution Router &amp; Embedded PyLabRobot Deck</h4>
+              <span style="font-size:12px;color:var(--muted)" id="plr-status-text">Visualizer inactive</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <select id="backend-select">
+                <option value="pylabrobot">PyLabRobot (Live Deck)</option>
+                <option value="human">Human Manual SOP</option>
+                <option value="sila2">SiLA 2 Standard</option>
+                <option value="matterix">MATTERIX Digital Twin</option>
+              </select>
+              <button class="primary sm" onclick="startPlr()">Start Visualizer</button>
+              <button class="sm" onclick="resetPlr()">Reset Deck</button>
+              <button class="ok sm" onclick="executeDirectFromRobotTab()">Approve &amp; Run</button>
+            </div>
+          </div>
+        </div>
+        <div id="plr-frame-wrap" class="card" style="padding:8px;">
+          <div id="plr-placeholder" style="padding:24px;text-align:center;color:var(--muted);font-size:13px;">
+            <strong>Start Visualizer</strong> 버튼을 누르면 공식 PyLabRobot 96-well 덱 뷰어가 페이지 내부에 임베드됩니다 (별도 팝업 없음).
+          </div>
+          <iframe id="plr-iframe" class="plr-frame" style="display:none;" title="PyLabRobot Live Deck"></iframe>
+        </div>
+        <div class="card">
+          <h4>Compiled Protocol / Robot Code</h4>
+          <pre class="code" id="robot-artifact"># Run an experiment to inspect compiled PyLabRobot / SiLA 2 / SOP artifact.</pre>
+        </div>
+      </div>
+
+      <!-- Tab 3: Data, Honesty & Audit -->
+      <div class="tab-body" id="tab-honesty">
+        <div class="card">
+          <h4>Per-Objective Conformal Calibration &amp; World Model Metrics</h4>
+          <div id="honesty-table-wrap"></div>
+        </div>
+        <div class="card">
+          <h4>Experiment Runs (SQLite Persistent Store)</h4>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr><th>Step</th><th>Run ID</th><th>Status</th><th>Source</th><th>Conditions</th><th>Outcomes</th><th>Action</th></tr>
+              </thead>
+              <tbody id="runs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Audit Log</h4>
+          <div id="audit-list" style="font-size:12px;font-family:var(--mono);max-height:170px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal: New Domain -->
+  <div class="modal-backdrop" id="modal-domain">
+    <div class="modal">
+      <h3>새 도메인 생성 (자연어 또는 JSON)</h3>
+      <p style="font-size:12.5px;color:var(--muted);">예시: "반응온도 60~180도, 용매 DMF/DMSO/THF, 촉매농도 0.05~0.5M으로 수율 최대화하는 도메인 만들어줘"</p>
+      <textarea id="nl-domain-input" placeholder="자연어 도메인 설명 또는 DomainSpecV2 JSON 입력..."></textarea>
+      <div class="modal-foot">
+        <button onclick="closeModal('modal-domain')">취소</button>
+        <button class="primary" onclick="submitNewDomain()">생성 및 전환</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: CSV Import -->
+  <div class="modal-backdrop" id="modal-csv">
+    <div class="modal">
+      <h3>CSV 데이터 Import</h3>
+      <p style="font-size:12.5px;color:var(--muted);">CSV 파일을 선택하거나 텍스트를 붙여넣으면 열을 자동 매핑합니다.</p>
+      <input type="file" accept=".csv,text/csv" onchange="loadCsvFile(event)" style="margin-bottom:8px;width:100%;" />
+      <textarea id="csv-text-input" placeholder="var1,var2,Objective&#10;120,0.2,18.5"></textarea>
+      <div id="csv-preview-box" style="font-size:12px;margin-top:8px;"></div>
+      <div class="modal-foot">
+        <button onclick="closeModal('modal-csv')">취소</button>
+        <button onclick="previewCsv()">매핑 미리보기</button>
+        <button class="primary" onclick="commitCsv()">반영하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Record Result -->
+  <div class="modal-backdrop" id="modal-record">
+    <div class="modal">
+      <h3>실측 결과 기록 (Manual Record Result)</h3>
+      <div style="margin-bottom:8px;font-size:12.5px;">
+        <label>Run ID (비워두면 현재 조건으로 새 관측 등록): </label>
+        <input id="rec-run-id" type="text" placeholder="run_..." style="width:100%;margin-top:4px;" />
+      </div>
+      <div id="rec-outcome-fields"></div>
+      <input id="rec-notes" type="text" placeholder="메모 (선택)" style="width:100%;margin-top:6px;" />
+      <div class="modal-foot">
+        <button onclick="closeModal('modal-record')">취소</button>
+        <button class="ok" onclick="submitRecordResult()">저장 및 월드모델 업데이트</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Lab Notebook Report -->
+  <div class="modal-backdrop" id="modal-report">
+    <div class="modal">
+      <h3>실험 노트 (Markdown Lab Notebook)</h3>
+      <textarea id="report-md-box" readonly style="min-height:300px;"></textarea>
+      <div class="modal-foot">
+        <button onclick="closeModal('modal-report')">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let STATE = null;
+    let rehearsalTimer = null;
+    let rehearsalAbort = null;
+    let csvMapped = null;
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, {
+        headers: { "Content-Type": "application/json" },
+        ...opts,
+      });
+      if (!res.ok) {
+        let msg = res.statusText;
+        try { const j = await res.json(); msg = j.detail || msg; } catch {}
+        throw new Error(msg);
+      }
+      const ct = res.headers.get("content-type") || "";
+      return ct.includes("json") ? res.json() : res.text();
+    }
+
+    function switchTab(id, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-body").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(id).classList.add("active");
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function appendMsg(role, text, meta = "") {
+      const feed = document.getElementById("chat-feed");
+      const div = document.createElement("div");
+      div.className = "msg " + (role === "user" ? "user" : "bot");
+      if (meta) {
+        const m = document.createElement("div");
+        m.className = "meta";
+        m.textContent = meta;
+        div.appendChild(m);
+      }
+      div.appendChild(document.createTextNode(text));
+      feed.appendChild(div);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function renderApprovals(list) {
+      const dock = document.getElementById("approval-dock");
+      dock.innerHTML = "";
+      (list || []).forEach(a => {
+        const card = document.createElement("div");
+        card.className = "approval-card";
+        card.innerHTML = `
+          <div class="title">승인 대기: ${a.title}</div>
+          <div>${a.summary}</div>
+          <div class="approval-actions">
+            <button class="ok sm" onclick="approveItem('${a.approval_id}')">Approve &amp; Execute</button>
+            <button class="bad sm" onclick="rejectItem('${a.approval_id}')">Reject</button>
+          </div>`;
+        dock.appendChild(card);
+      });
+    }
+
+    async function approveItem(id) {
+      try {
+        const res = await api(`/api/approve/${id}`, { method: "POST" });
+        if (res.execution && res.execution.receipt) {
+          document.getElementById("robot-artifact").textContent = res.execution.receipt.generated_artifact_code || "";
+          if (res.execution.receipt.simulator_url) showPlrFrame(res.execution.receipt.simulator_url);
+        }
+        appendMsg("bot", `승인 완료 (${id}). 상태 업데이트됨.`, "Approval Gate");
+        await refreshState();
+      } catch (e) { appendMsg("bot", "승인 처리 실패: " + e.message, "Error"); }
+    }
+
+    async function rejectItem(id) {
+      try {
+        await api(`/api/reject/${id}`, { method: "POST" });
+        appendMsg("bot", `승인 요청을 거절했습니다 (${id}).`, "Approval Gate");
+        await refreshState();
+      } catch (e) { appendMsg("bot", "거절 실패: " + e.message, "Error"); }
+    }
+
+    function renderState(st) {
+      STATE = st;
+      const dom = st.domain;
+      document.getElementById("domain-sub").textContent = `${dom.name} (${dom.domain_id})`;
+      document.getElementById("obs-pill").textContent = `${st.n_obs} obs / ${st.n_runs} runs`;
+      const bs = st.brain_status || {};
+      const bp = document.getElementById("brain-pill");
+      bp.textContent = bs.vllm_endpoint_configured ? "Brain: Qwen3-4B vLLM" : "Brain: Local Fallback + WorldModel";
+
+      const sel = document.getElementById("domain-select");
+      sel.innerHTML = "";
+      (st.available_domains || []).forEach(d => {
+        const opt = document.createElement("option");
+        opt.value = d.domain_id;
+        opt.textContent = `${d.name} (${d.dim}D)`;
+        if (d.domain_id === dom.domain_id) opt.selected = true;
+        sel.appendChild(opt);
+      });
+
+      renderDynamicInputs(dom);
+      if (st.default_rehearsal) renderRehearsal(st.default_rehearsal);
+      renderApprovals(st.pending_approvals || []);
+      renderHonestyAndRuns(st);
+      if (st.plr && st.plr.visualizer_url) {
+        showPlrFrame(st.plr.visualizer_url);
+        document.getElementById("plr-status-text").textContent =
+          `Active · Next Well ${st.plr.next_well} · Runs ${st.plr.run_count}/96 · Tips ${st.plr.tips_remaining}`;
+      }
+    }
+
+    function renderDynamicInputs(dom) {
+      const wrap = document.getElementById("dynamic-inputs");
+      wrap.innerHTML = "";
+      dom.variables.forEach(v => {
+        const row = document.createElement("div");
+        row.className = "field-row";
+        const lbl = document.createElement("label");
+        lbl.textContent = v.name;
+        lbl.title = v.description || v.name;
+        row.appendChild(lbl);
+
+        let inp;
+        if ((v.kind === "categorical" || v.kind === "smiles") && v.choices && v.choices.length > 0) {
+          inp = document.createElement("select");
+          v.choices.forEach(c => {
+            const o = document.createElement("option");
+            o.value = c; o.textContent = c.length > 28 ? c.slice(0, 26) + ".." : c;
+            if (String(v.default) === String(c)) o.selected = true;
+            inp.appendChild(o);
+          });
+        } else if (v.kind === "continuous" || v.kind === "integer") {
+          inp = document.createElement("input");
+          inp.type = "number";
+          inp.min = v.low; inp.max = v.high;
+          inp.step = v.kind === "integer" ? 1 : Number(((v.high - v.low) / 50).toPrecision(2));
+          inp.value = v.default !== null && v.default !== undefined ? v.default : (0.5 * (v.low + v.high)).toFixed(3);
+        } else {
+          inp = document.createElement("input");
+          inp.type = "text";
+          inp.value = v.default || "";
+        }
+        inp.dataset.varName = v.name;
+        inp.dataset.domainId = dom.domain_id;
+        inp.addEventListener("input", scheduleRehearse);
+        inp.addEventListener("change", scheduleRehearse);
+        row.appendChild(inp);
+
+        const unit = document.createElement("span");
+        unit.className = "unit";
+        unit.textContent = v.unit || v.kind;
+        row.appendChild(unit);
+        wrap.appendChild(row);
+      });
+    }
+
+    function collectInputRecord() {
+      const rec = {};
+      if (!STATE) return rec;
+      const domId = STATE.domain.domain_id;
+      document.querySelectorAll("#dynamic-inputs [data-var-name]").forEach(el => {
+        if (el.dataset.domainId !== domId) return;
+        const name = el.dataset.varName;
+        const spec = STATE.domain.variables.find(v => v.name === name);
+        if (spec && (spec.kind === "continuous" || spec.kind === "integer")) {
+          rec[name] = Number(el.value);
+        } else {
+          rec[name] = el.value;
+        }
+      });
+      return rec;
+    }
+
+    function scheduleRehearse() {
+      if (rehearsalTimer) clearTimeout(rehearsalTimer);
+      rehearsalTimer = setTimeout(triggerRehearse, 180);
+    }
+
+    async function triggerRehearse() {
+      if (!STATE) return;
+      const targetDomain = STATE.domain.domain_id;
+      if (rehearsalAbort) rehearsalAbort.abort();
+      rehearsalAbort = new AbortController();
+      const rec = collectInputRecord();
+      try {
+        const res = await fetch("/api/rehearse", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ record: rec, strict_keys: true }),
+          signal: rehearsalAbort.signal,
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (STATE && STATE.domain.domain_id === targetDomain) {
+          renderRehearsal(data);
+        }
+      } catch (e) {
+        if (e.name !== "AbortError") console.warn(e);
+      }
+    }
+
+    function renderRehearsal(r) {
+      const p = r.primary;
+      const kpis = document.getElementById("rehearsal-kpis");
+      kpis.innerHTML = `
+        <div class="kpi"><div class="label">${p.name} (${p.unit || "val"})</div><div class="val">${Number(p.mean).toFixed(2)}</div></div>
+        <div class="kpi"><div class="label">90% Conformal CI</div><div class="val">[${Number(p.ci90[0]).toFixed(2)}, ${Number(p.ci90[1]).toFixed(2)}]</div></div>
+        <div class="kpi"><div class="label">Constraint Risk</div><div class="val">${(r.constraint_violation_prob * 100).toFixed(0)}%</div></div>
+      `;
+      const cls = r.verdict === "TRUST_VIRTUAL" ? "ok" : (r.verdict === "VERIFY_IN_LAB" ? "warn" : "bad");
+      document.getElementById("rehearsal-verdict").innerHTML =
+        `<span class="pill ${cls}">${r.verdict}</span> <span style="margin-left:6px;">${r.verdict_reason}</span>`;
+      const warns = [...(r.violated_constraints || []), ...(r.safety_warnings || []), ...(r.warnings || [])];
+      document.getElementById("rehearsal-warnings").textContent = warns.join(" | ");
+      drawCIChart(r);
+      drawAttrChart(r.attributions || {});
+    }
+
+    function setupCanvas(id) {
+      const c = document.getElementById(id);
+      const dpr = window.devicePixelRatio || 1;
+      const rect = c.getBoundingClientRect();
+      const w = Math.max(rect.width || 360, 240);
+      const h = 170;
+      c.width = w * dpr; c.height = h * dpr;
+      const ctx = c.getContext("2d");
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+      return { ctx, w, h };
+    }
+
+    function drawCIChart(r) {
+      const { ctx, w, h } = setupCanvas("chart-ci");
+      const objs = Object.values(r.objectives || {});
+      if (!objs.length) return;
+      const domObjs = STATE ? STATE.domain.objectives : [];
+      objs.forEach((o, i) => {
+        const spec = domObjs[i] || { range_low: 0, range_high: 100 };
+        const span = Math.max(spec.range_high - spec.range_low, 1e-6);
+        const y = 34 + i * 56;
+        const pad = 115, bw = w - pad - 24;
+        ctx.fillStyle = "#0f172a"; ctx.font = "600 12px sans-serif";
+        ctx.fillText(`${o.name}`, 10, y + 4);
+        ctx.fillStyle = "#e2e8f0"; ctx.fillRect(pad, y - 8, bw, 16);
+        const loF = Math.max(0, Math.min(1, (o.ci90[0] - spec.range_low) / span));
+        const hiF = Math.max(0, Math.min(1, (o.ci90[1] - spec.range_low) / span));
+        const mF = Math.max(0, Math.min(1, (o.mean - spec.range_low) / span));
+        ctx.fillStyle = "#93c5fd"; ctx.fillRect(pad + loF * bw, y - 8, Math.max(4, (hiF - loF) * bw), 16);
+        ctx.fillStyle = "#0f62fe"; ctx.fillRect(pad + mF * bw - 2, y - 12, 4, 24);
+        ctx.fillStyle = "#334155"; ctx.font = "11px monospace";
+        ctx.fillText(`${o.mean.toFixed(2)} [${o.ci90[0].toFixed(2)}, ${o.ci90[1].toFixed(2)}]`, pad, y + 22);
+      });
+    }
+
+    function drawAttrChart(attrs) {
+      const { ctx, w, h } = setupCanvas("chart-attr");
+      const entries = Object.entries(attrs).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 5);
+      if (!entries.length) return;
+      const maxAbs = Math.max(...entries.map(e => Math.abs(e[1])), 1e-3);
+      const midX = w * 0.56, halfW = w * 0.34;
+      ctx.strokeStyle = "#cbd5e1"; ctx.beginPath(); ctx.moveTo(midX, 12); ctx.lineTo(midX, h - 12); ctx.stroke();
+      entries.forEach(([k, val], i) => {
+        const y = 24 + i * 28;
+        ctx.fillStyle = "#0f172a"; ctx.font = "12px sans-serif";
+        ctx.fillText(k.slice(0, 16), 10, y + 4);
+        const bw = (Math.abs(val) / maxAbs) * halfW;
+        ctx.fillStyle = val >= 0 ? "#0e7c59" : "#b91c1c";
+        ctx.fillRect(val >= 0 ? midX : midX - bw, y - 7, Math.max(2, bw), 14);
+        ctx.fillStyle = "#475569"; ctx.font = "11px monospace";
+        ctx.fillText(`${val >= 0 ? "+" : ""}${val.toFixed(2)}`, midX + (val >= 0 ? bw + 4 : 4), y + 4);
+      });
+    }
+
+    function renderHonestyAndRuns(st) {
+      const hWrap = document.getElementById("honesty-table-wrap");
+      const objs = (st.honesty && st.honesty.objectives) || {};
+      let hHtml = "<table><thead><tr><th>Objective</th><th>Eval N</th><th>RMSE</th><th>CI90 Coverage</th><th>Conformal z</th><th>Mechanisms</th></tr></thead><tbody>";
+      Object.entries(objs).forEach(([k, m]) => {
+        const cov = m.ci90_coverage !== null ? (m.ci90_coverage * 100).toFixed(1) + "%" : "N/A";
+        hHtml += `<tr><td><strong>${k}</strong></td><td>${m.n_eval}</td><td>${m.rmse_raw ?? "N/A"}</td><td>${cov}</td><td>${m.conformal_z}</td><td>${(m.mechanisms || []).join(", ") || "-"}</td></tr>`;
+      });
+      hHtml += "</tbody></table>";
+      hWrap.innerHTML = hHtml;
+
+      const tbody = document.getElementById("runs-tbody");
+      tbody.innerHTML = "";
+      (st.runs || []).slice().reverse().forEach(r => {
+        const tr = document.createElement("tr");
+        const condStr = Object.entries(r.conditions).map(([k, v]) => `${k}=${v}`).join(", ");
+        const outStr = Object.keys(r.outcomes || {}).length
+          ? Object.entries(r.outcomes).map(([k, v]) => `${k}=${v}`).join(", ")
+          : "<span style='color:var(--warn)'>pending</span>";
+        const btn = r.status === "pending"
+          ? `<button class="ok sm" onclick="openRecordModal('${r.run_id}')">Record</button>`
+          : "-";
+        tr.innerHTML = `<td>${r.step}</td><td style="font-family:var(--mono)">${r.run_id}</td><td>${r.status}</td><td><span class="pill">${r.source}</span></td><td>${condStr}</td><td>${outStr}</td><td>${btn}</td>`;
+        tbody.appendChild(tr);
+      });
+
+      const al = document.getElementById("audit-list");
+      al.innerHTML = (st.audit_logs || []).map(a =>
+        `<div>[${a.timestamp.slice(11, 19)}] <strong>${a.actor}</strong>: ${a.action} ${JSON.stringify(a.details)}</div>`
+      ).join("");
+    }
+
+    async function refreshState() {
+      const st = await api("/api/state");
+      renderState(st);
+    }
+
+    document.getElementById("domain-select").addEventListener("change", async (e) => {
+      if (rehearsalTimer) clearTimeout(rehearsalTimer);
+      if (rehearsalAbort) rehearsalAbort.abort();
+      const st = await api("/api/switch_domain", { method: "POST", body: JSON.stringify({ domain_id: e.target.value }) });
+      renderState(st);
+      appendMsg("bot", `도메인을 '${st.domain.name}'으로 전환했습니다 (완료 데이터 ${st.n_obs}건).`, "System");
+    });
+
+    async function sendChat(overrideText = null) {
+      const inp = document.getElementById("chat-input");
+      const text = (overrideText !== null ? overrideText : inp.value).trim();
+      if (!text) return;
+      if (overrideText === null) inp.value = "";
+      appendMsg("user", text, "Researcher");
+      try {
+        const res = await api("/api/chat", { method: "POST", body: JSON.stringify({ message: text }) });
+        appendMsg("bot", res.reply, "LabWorld Copilot");
+        if (res.state) renderState(res.state);
+        renderApprovals(res.pending_approvals || []);
+      } catch (e) {
+        appendMsg("bot", "오류: " + e.message, "Error");
+      }
+    }
+
+    function sendQuick(msg) { sendChat(msg); }
+
+    async function proposeToInputs() {
+      const res = await api("/api/propose", { method: "POST", body: JSON.stringify({ n: 3, strategy: "balanced" }) });
+      if (res.proposals && res.proposals.length) {
+        const best = res.proposals[0].conditions;
+        document.querySelectorAll("#dynamic-inputs [data-var-name]").forEach(el => {
+          if (best[el.dataset.varName] !== undefined) el.value = best[el.dataset.varName];
+        });
+        await triggerRehearse();
+        appendMsg("bot", `추천 1순위 조건을 입력 폼에 반영했습니다: ${JSON.stringify(best)}`, "Proposal");
+      }
+    }
+
+    async function requestApprovalFromInputs(backend) {
+      const rec = collectInputRecord();
+      const msg = `${backend} 백엔드로 조건 ${JSON.stringify(rec)} 실행해줘`;
+      await sendChat(msg);
+    }
+
+    function showPlrFrame(url) {
+      const iframe = document.getElementById("plr-iframe");
+      const ph = document.getElementById("plr-placeholder");
+      ph.style.display = "none";
+      iframe.style.display = "block";
+      if (iframe.src !== url) iframe.src = url;
+    }
+
+    async function startPlr() {
+      const st = await api("/api/plr/start", { method: "POST" });
+      if (st.visualizer_url) showPlrFrame(st.visualizer_url);
+      document.getElementById("plr-status-text").textContent =
+        `Active · Next Well ${st.next_well} · Runs ${st.run_count}/96 · Tips ${st.tips_remaining}`;
+    }
+
+    async function resetPlr() {
+      const st = await api("/api/plr/reset", { method: "POST" });
+      document.getElementById("plr-status-text").textContent =
+        `Reset · Next Well ${st.next_well} · Runs ${st.run_count}/96 · Tips ${st.tips_remaining}`;
+    }
+
+    async function executeDirectFromRobotTab() {
+      const backend = document.getElementById("backend-select").value;
+      const cond = collectInputRecord();
+      try {
+        const res = await api("/api/execute_direct", {
+          method: "POST",
+          body: JSON.stringify({ conditions: cond, backend, launch_simulator: backend === "pylabrobot", use_sim_oracle: false }),
+        });
+        document.getElementById("robot-artifact").textContent = res.receipt.generated_artifact_code || "";
+        if (res.receipt.simulator_url) showPlrFrame(res.receipt.simulator_url);
+        appendMsg("bot", `실행 완료 (${backend}, run_id=${res.run_id}, status=${res.status}).`, "Execution");
+        if (res.state) renderState(res.state);
+      } catch (e) {
+        appendMsg("bot", "실행 오류: " + e.message, "Error");
+      }
+    }
+
+    async function submitNewDomain() {
+      const raw = document.getElementById("nl-domain-input").value.trim();
+      if (!raw) return;
+      try {
+        let body;
+        if (raw.startsWith("{")) body = { spec: JSON.parse(raw), commit: true };
+        else body = { nl_prompt: raw, commit: true };
+        const res = await api("/api/domains", { method: "POST", body: JSON.stringify(body) });
+        closeModal("modal-domain");
+        renderState(res.state);
+        appendMsg("bot", `새 도메인 '${res.state.domain.name}' 생성 및 활성화 완료!`, "DomainRegistry");
+      } catch (e) {
+        alert("도메인 생성 오류: " + e.message);
+      }
+    }
+
+    function loadCsvFile(ev) {
+      const f = ev.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => { document.getElementById("csv-text-input").value = reader.result; };
+      reader.readAsText(f);
+    }
+
+    async function previewCsv() {
+      const txt = document.getElementById("csv-text-input").value;
+      try {
+        const p = await api("/api/import_csv/preview", { method: "POST", body: JSON.stringify({ csv_text: txt }) });
+        csvMapped = { variables: p.variables, objectives: p.objectives };
+        document.getElementById("csv-preview-box").innerHTML =
+          `<strong>감지된 행:</strong> ${p.row_count}행<br/><strong>변수 매핑:</strong> ${JSON.stringify(p.variables)}<br/><strong>목표 매핑:</strong> ${JSON.stringify(p.objectives)}`;
+      } catch (e) { alert("CSV 미리보기 오류: " + e.message); }
+    }
+
+    async function commitCsv() {
+      const txt = document.getElementById("csv-text-input").value;
+      try {
+        const res = await api("/api/import_csv/commit", {
+          method: "POST",
+          body: JSON.stringify({ csv_text: txt, mapping: csvMapped, source: "import" }),
+        });
+        closeModal("modal-csv");
+        if (res.state) renderState(res.state);
+        appendMsg("bot", `CSV 반영 완료: ${res.imported}행 추가 (${res.skipped}행 건너뜀).`, "DatasetStore");
+      } catch (e) { alert("CSV 반영 오류: " + e.message); }
+    }
+
+    function openRecordModal(runId) {
+      document.getElementById("rec-run-id").value = runId || "";
+      const wrap = document.getElementById("rec-outcome-fields");
+      wrap.innerHTML = "";
+      (STATE ? STATE.domain.objectives : []).forEach(o => {
+        const div = document.createElement("div");
+        div.style.marginBottom = "6px";
+        div.innerHTML = `<label style="font-size:12.5px;font-weight:600;">${o.name} (${o.unit || "val"})</label>
+          <input type="number" step="any" data-obj-name="${o.name}" placeholder="${o.range_low}..${o.range_high}" style="width:100%;margin-top:3px;" />`;
+        wrap.appendChild(div);
+      });
+      openModal("modal-record");
+    }
+
+    async function submitRecordResult() {
+      const runId = document.getElementById("rec-run-id").value.trim() || null;
+      const notes = document.getElementById("rec-notes").value.trim();
+      const outcomes = {};
+      document.querySelectorAll("#rec-outcome-fields [data-obj-name]").forEach(el => {
+        if (el.value !== "") outcomes[el.dataset.objName] = Number(el.value);
+      });
+      if (!Object.keys(outcomes).length) { alert("최소 1개 목표 실측값을 입력하세요."); return; }
+      try {
+        const res = await api("/api/record_result", {
+          method: "POST",
+          body: JSON.stringify({ run_id: runId, outcomes, conditions: runId ? null : collectInputRecord(), source: "human", notes }),
+        });
+        closeModal("modal-record");
+        if (res.state) renderState(res.state);
+        appendMsg("bot", `실측 결과 저장 완료 (누적 완료 관측: ${res.n_obs}건).`, "DatasetStore");
+      } catch (e) { alert("기록 실패: " + e.message); }
+    }
+
+    async function openReportModal() {
+      const md = await api("/api/report");
+      document.getElementById("report-md-box").value = md;
+      openModal("modal-report");
+    }
+
+    refreshState();
+  </script>
+</body>
+</html>

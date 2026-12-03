@@ -1,0 +1,858 @@
+{
+  "summary": [
+    {
+      "method": "Full Self-Evolving Lab",
+      "n_seeds": 5,
+      "final_rmse_mean": 0.043748876169601186,
+      "final_rmse_se": 0.004034443568022375,
+      "final_regret_mean": 0.0006940412228116699,
+      "final_regret_se": 0.0006163376491690105,
+      "drift_rmse_mean": 0.05925639550994559,
+      "exact_recovery_rate": 0.8,
+      "both_true_rate": 0.8,
+      "spurious_revision_rate": 0.0,
+      "avg_revisions": 1.8,
+      "avg_dismissed_outliers": 0.2,
+      "mean_first_rev_session": 11.4,
+      "mean_both_discovered_session": 20.5
+    },
+    {
+      "method": "Fast Loop Only (No Revision)",
+      "n_seeds": 5,
+      "final_rmse_mean": 0.09054906589794531,
+      "final_rmse_se": 0.010234960956140888,
+      "final_regret_mean": 0.004118502545531299,
+      "final_regret_se": 0.0036003633551204596,
+      "drift_rmse_mean": 0.05925639550994559,
+      "exact_recovery_rate": 0.0,
+      "both_true_rate": 0.0,
+      "spurious_revision_rate": 0.0,
+      "avg_revisions": 0.0,
+      "avg_dismissed_outliers": 0.0,
+      "mean_first_rev_session": NaN,
+      "mean_both_discovered_session": NaN
+    },
+    {
+      "method": "No Falsification (Opt Only)",
+      "n_seeds": 5,
+      "final_rmse_mean": 0.6353763909814164,
+      "final_rmse_se": 0.11302425598074373,
+      "final_regret_mean": 0.00023080123916265904,
+      "final_regret_se": 0.00017011053919211138,
+      "drift_rmse_mean": 0.05925639550994559,
+      "exact_recovery_rate": 0.0,
+      "both_true_rate": 0.0,
+      "spurious_revision_rate": 0.0,
+      "avg_revisions": 0.0,
+      "avg_dismissed_outliers": 0.0,
+      "mean_first_rev_session": NaN,
+      "mean_both_discovered_session": NaN
+    },
+    {
+      "method": "No Drift Filter",
+      "n_seeds": 5,
+      "final_rmse_mean": 0.505408262672543,
+      "final_rmse_se": 0.05597538509493162,
+      "final_regret_mean": 0.00012446322352275275,
+      "final_regret_se": 5.4735473643174334e-05,
+      "drift_rmse_mean": 0.6605301019996448,
+      "exact_recovery_rate": 0.0,
+      "both_true_rate": 0.0,
+      "spurious_revision_rate": 0.0,
+      "avg_revisions": 1.0,
+      "avg_dismissed_outliers": 0.2,
+      "mean_first_rev_session": 13.2,
+      "mean_both_discovered_session": NaN
+    },
+    {
+      "method": "Naive Gaussian (No Defense)",
+      "n_seeds": 5,
+      "final_rmse_mean": 0.5145758327231016,
+      "final_rmse_se": 0.07550319370635983,
+      "final_regret_mean": 0.0015416093709166745,
+      "final_regret_se": 0.0008272669744739321,
+      "drift_rmse_mean": 0.6605301019996448,
+      "exact_recovery_rate": 1.0,
+      "both_true_rate": 1.0,
+      "spurious_revision_rate": 0.0,
+      "avg_revisions": 2.0,
+      "avg_dismissed_outliers": 0.0,
+      "mean_first_rev_session": 4.8,
+      "mean_both_discovered_session": 13.6
+    },
+    {
+      "method": "Null Control (True=M0)",
+      "n_seeds": 5,
+      "final_rmse_mean": 0.052712370135858534,
+      "final_rmse_se": 0.0038399682243657777,
+      "final_regret_mean": 0.0028699262044572294,
+      "final_regret_se": 0.0013668345208071877,
+      "drift_rmse_mean": 0.05925639550994558,
+      "exact_recovery_rate": 1.0,
+      "both_true_rate": 1.0,
+      "spurious_revision_rate": 0.0,
+      "avg_revisions": 0.0,
+      "avg_dismissed_outliers": 0.0,
+      "mean_first_rev_session": NaN,
+      "mean_both_discovered_session": 0.0
+    }
+  ],
+  "per_seed": {
+    "Full Self-Evolving Lab": [
+      {
+        "seed": 42,
+        "scenario": "hill_and_interaction",
+        "y_opt": 6.4267491856153836,
+        "final_test_rmse": 0.0468022926178162,
+        "final_base_rmse": 0.04224634829318696,
+        "final_simple_regret": 6.169664356292515e-06,
+        "drift_rmse": 0.05973274967306249,
+        "true_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "final_active_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "exact_mechanism_recovery": true,
+        "both_true_discovered": true,
+        "n_revisions": 2,
+        "n_alarms": 2,
+        "n_confirmed": 2,
+        "n_dismissed": 0,
+        "first_revision_session": 13,
+        "discovery_session_hill": 13,
+        "discovery_session_interaction": 22,
+        "total_experiments": 112
+      },
+      {
+        "seed": 43,
+        "scenario": "hill_and_interaction",
+        "y_opt": 6.4267491856153836,
+        "final_test_rmse": 0.03728069369802045,
+        "final_base_rmse": 0.03270988489937924,
+        "final_simple_regret": 1.094548630398151e-06,
+        "drift_rmse": 0.0493699615267833,
+        "true_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "final_active_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "exact_mechanism_recovery": true,
+        "both_true_discovered": true,
+        "n_revisions": 2,
+        "n_alarms": 2,
+        "n_confirmed": 2,
+        "n_dismissed": 0,
+        "first_revision_session": 9,
+        "discovery_session_hill": 9,
+        "discovery_session_interaction": 19,
+        "total_experiments": 112
+      },
+      {
+        "seed": 44,
+        "scenario": "hill_and_interaction",
+        "y_opt": 6.4267491856153836,
+        "final_test_rmse": 0.037537489992642906,
+        "final_base_rmse": 0.0368016190398071,
+        "final_simple_regret": 0.0034503764998152775,
+        "drift_rmse": 0.06879505573247426,
+        "true_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "final_active_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "exact_mechanism_recovery": true,
+        "both_true_discovered": true,
+        "n_revisions": 2,
+        "n_alarms": 2,
+        "n_confirmed": 2,
+        "n_dismissed": 0,
+        "first_revision_session": 10,
+        "discovery_session_hill": 10,
+        "discovery_session_interaction": 20,
+        "total_experiments": 112
+      },
+      {
+        "seed": 45,
+        "scenario": "hill_and_interaction",
+        "y_opt": 6.4267491856153836,
+        "final_test_rmse": 0.060199067779326196,
+        "final_base_rmse": 0.43479423435270875,
+        "final_simple_regret": 1.1669669426339624e-06,
+        "drift_rmse": 0.06329295374482487,
+        "true_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "final_active_edits": [
+          "interaction_x1_x2"
+        ],
+        "exact_mechanism_recovery": false,
+        "both_true_discovered": false,
+        "n_revisions": 1,
+        "n_alarms": 2,
+        "n_confirmed": 1,
+        "n_dismissed": 1,
+        "first_revision_session": 12,
+        "discovery_session_hill": null,
+        "discovery_session_interaction": 12,
+        "total_experiments": 112
+      },
+      {
+        "seed": 46,
+        "scenario": "hill_and_interaction",
+        "y_opt": 6.4267491856153836,
+        "final_test_rmse": 0.03692483676020017,
+        "final_base_rmse": 0.04130307690415549,
+        "final_simple_regret": 1.139843431374743e-05,
+        "drift_rmse": 0.05509125687258301,
+        "true_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "final_active_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "exact_mechanism_recovery": true,
+        "both_true_discovered": true,
+        "n_revisions": 2,
+        "n_alarms": 2,
+        "n_confirmed": 2,
+        "n_dismissed": 0,
+        "first_revision_session": 13,
+        "discovery_session_hill": 13,
+        "discovery_session_interaction": 21,
+        "total_experiments": 112
+      }
+    ],
+    "Fast Loop Only (No Revision)": [
+      {
+        "seed": 42,
+        "scenario": "hill_and_interaction",
+        "y_opt": 6.4267491856153836,
+        "final_test_rmse": 0.08150208119572429,
+        "final_base_rmse": 0.6387225685525434,
+        "final_simple_regret": 6.169664356292515e-06,
+        "drift_rmse": 0.05973274967306249,
+        "true_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "final_active_edits": [],
+        "exact_mechanism_recovery": false,
+        "both_true_discovered": false,
+        "n_revisions": 0,
+        "n_alarms": 0,
+        "n_confirmed": 0,
+        "n_dismissed": 0,
+        "first_revision_session": null,
+        "discovery_session_hill": null,
+        "discovery_session_interaction": null,
+        "total_experiments": 112
+      },
+      {
+        "seed": 43,
+        "scenario": "hill_and_interaction",
+        "y_opt": 6.4267491856153836,
+        "final_test_rmse": 0.06367306127498835,
+        "final_base_rmse": 0.610431960553611,
+        "final_simple_regret": 3.914393378323666e-07,
+        "drift_rmse": 0.0493699615267833,
+        "true_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "final_active_edits": [],
+        "exact_mechanism_recovery": false,
+        "both_true_discovered": false,
+        "n_revisions": 0,
+        "n_alarms": 0,
+        "n_confirmed": 0,
+        "n_dismissed": 0,
+        "first_revision_session": null,
+        "discovery_session_hill": null,
+        "discovery_session_interaction": null,
+        "total_experiments": 112
+      },
+      {
+        "seed": 44,
+        "scenario": "hill_and_interaction",
+        "y_opt": 6.4267491856153836,
+        "final_test_rmse": 0.11351085111688775,
+        "final_base_rmse": 0.7822769762579094,
+        "final_simple_regret": 0.020217511983871006,
+        "drift_rmse": 0.06879505573247426,
+        "true_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "final_active_edits": [],
+        "exact_mechanism_recovery": false,
+        "both_true_discovered": false,
+        "n_revisions": 0,
+        "n_alarms": 0,
+        "n_confirmed": 0,
+        "n_dismissed": 0,
+        "first_revision_session": null,
+        "discovery_session_hill": null,
+        "discovery_session_interaction": null,
+        "total_experiments": 112
+      },
+      {
+        "seed": 45,
+        "scenario": "hill_and_interaction",
+        "y_opt": 6.4267491856153836,
+        "final_test_rmse": 0.07249955277333517,
+        "final_base_rmse": 0.4805946321602541,
+        "final_simple_regret": 0.00035745432865930127,
+        "drift_rmse": 0.06329295374482487,
+        "true_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "final_active_edits": [],
+        "exact_mechanism_recovery": false,
+        "both_true_discovered": false,
+        "n_revisions": 0,
+        "n_alarms": 0,
+        "n_confirmed": 0,
+        "n_dismissed": 0,
+        "first_revision_session": null,
+        "discovery_session_hill": null,
+        "discovery_session_interaction": null,
+        "total_experiments": 112
+      },
+      {
+        "seed": 46,
+        "scenario": "hill_and_interaction",
+        "y_opt": 6.4267491856153836,
+        "final_test_rmse": 0.12155978312879098,
+        "final_base_rmse": 1.4234588155177832,
+        "final_simple_regret": 1.0985311432065714e-05,
+        "drift_rmse": 0.05509125687258301,
+        "true_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "final_active_edits": [],
+        "exact_mechanism_recovery": false,
+        "both_true_discovered": false,
+        "n_revisions": 0,
+        "n_alarms": 0,
+        "n_confirmed": 0,
+        "n_dismissed": 0,
+        "first_revision_session": null,
+        "discovery_session_hill": null,
+        "discovery_session_interaction": null,
+        "total_experiments": 112
+      }
+    ],
+    "No Falsification (Opt Only)": [
+      {
+        "seed": 42,
+        "scenario": "hill_and_interaction",
+        "y_opt": 6.4267491856153836,
+        "final_test_rmse": 0.6397490979926491,
+        "final_base_rmse": 0.6387225685525434,
+        "final_simple_regret": 0.0009834083391568882,
+        "drift_rmse": 0.05973274967306249,
+        "true_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "final_active_edits": [],
+        "exact_mechanism_recovery": false,
+        "both_true_discovered": false,
+        "n_revisions": 0,
+        "n_alarms": 0,
+        "n_confirmed": 0,
+        "n_dismissed": 0,
+        "first_revision_session": null,
+        "discovery_session_hill": null,
+        "discovery_session_interaction": null,
+        "total_experiments": 112
+      },
+      {
+        "seed": 43,
+        "scenario": "hill_and_interaction",
+        "y_opt": 6.4267491856153836,
+        "final_test_rmse": 0.6694858679430153,
+        "final_base_rmse": 0.610431960553611,
+        "final_simple_regret": 1.6788376981935471e-06,
+        "drift_rmse": 0.0493699615267833,
+        "true_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "final_active_edits": [],
+        "exact_mechanism_recovery": false,
+        "both_true_discovered": false,
+        "n_revisions": 0,
+        "n_alarms": 0,
+        "n_confirmed": 0,
+        "n_dismissed": 0,
+        "first_revision_session": null,
+        "discovery_session_hill": null,
+        "discovery_session_interaction": null,
+        "total_experiments": 112
+      },
+      {
+        "seed": 44,
+        "scenario": "hill_and_interaction",
+        "y_opt": 6.4267491856153836,
+        "final_test_rmse": 0.44345491037826484,
+        "final_base_rmse": 0.7822769762579094,
+        "final_simple_regret": 1.4098461369904669e-05,
+        "drift_rmse": 0.06879505573247426,
+        "true_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "final_active_edits": [],
+        "exact_mechanism_recovery": false,
+        "both_true_discovered": false,
+        "n_revisions": 0,
+        "n_alarms": 0,
+        "n_confirmed": 0,
+        "n_dismissed": 0,
+        "first_revision_session": null,
+        "discovery_session_hill": null,
+        "discovery_session_interaction": null,
+        "total_experiments": 112
+      },
+      {
+        "seed": 45,
+        "scenario": "hill_and_interaction",
+        "y_opt": 6.4267491856153836,
+        "final_test_rmse": 0.34496267087121285,
+        "final_base_rmse": 0.4805946321602541,
+        "final_simple_regret": 4.926834330731822e-06,
+        "drift_rmse": 0.06329295374482487,
+        "true_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "final_active_edits": [],
+        "exact_mechanism_recovery": false,
+        "both_true_discovered": false,
+        "n_revisions": 0,
+        "n_alarms": 0,
+        "n_confirmed": 0,
+        "n_dismissed": 0,
+        "first_revision_session": null,
+        "discovery_session_hill": null,
+        "discovery_session_interaction": null,
+        "total_experiments": 112
+      },
+      {
+        "seed": 46,
+        "scenario": "hill_and_interaction",
+        "y_opt": 6.4267491856153836,
+        "final_test_rmse": 1.0792294077219402,
+        "final_base_rmse": 1.4234588155177832,
+        "final_simple_regret": 0.000149893723257577,
+        "drift_rmse": 0.05509125687258301,
+        "true_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "final_active_edits": [],
+        "exact_mechanism_recovery": false,
+        "both_true_discovered": false,
+        "n_revisions": 0,
+        "n_alarms": 0,
+        "n_confirmed": 0,
+        "n_dismissed": 0,
+        "first_revision_session": null,
+        "discovery_session_hill": null,
+        "discovery_session_interaction": null,
+        "total_experiments": 112
+      }
+    ],
+    "No Drift Filter": [
+      {
+        "seed": 42,
+        "scenario": "hill_and_interaction",
+        "y_opt": 6.4267491856153836,
+        "final_test_rmse": 0.682886055518751,
+        "final_base_rmse": 0.6704055293031046,
+        "final_simple_regret": 1.4486637613941866e-05,
+        "drift_rmse": 0.7951298468236315,
+        "true_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "final_active_edits": [
+          "hill_x1"
+        ],
+        "exact_mechanism_recovery": false,
+        "both_true_discovered": false,
+        "n_revisions": 1,
+        "n_alarms": 2,
+        "n_confirmed": 1,
+        "n_dismissed": 1,
+        "first_revision_session": 22,
+        "discovery_session_hill": 22,
+        "discovery_session_interaction": null,
+        "total_experiments": 112
+      },
+      {
+        "seed": 43,
+        "scenario": "hill_and_interaction",
+        "y_opt": 6.4267491856153836,
+        "final_test_rmse": 0.610680349698795,
+        "final_base_rmse": 0.5933296840880427,
+        "final_simple_regret": 0.00016274287780859709,
+        "drift_rmse": 0.7724232730723171,
+        "true_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "final_active_edits": [
+          "hill_x1"
+        ],
+        "exact_mechanism_recovery": false,
+        "both_true_discovered": false,
+        "n_revisions": 1,
+        "n_alarms": 1,
+        "n_confirmed": 1,
+        "n_dismissed": 0,
+        "first_revision_session": 8,
+        "discovery_session_hill": 8,
+        "discovery_session_interaction": null,
+        "total_experiments": 112
+      },
+      {
+        "seed": 44,
+        "scenario": "hill_and_interaction",
+        "y_opt": 6.4267491856153836,
+        "final_test_rmse": 0.3854946874079959,
+        "final_base_rmse": 0.5634478427469506,
+        "final_simple_regret": 0.0003472392438315097,
+        "drift_rmse": 0.5198852993393616,
+        "true_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "final_active_edits": [
+          "hill_x1"
+        ],
+        "exact_mechanism_recovery": false,
+        "both_true_discovered": false,
+        "n_revisions": 1,
+        "n_alarms": 1,
+        "n_confirmed": 1,
+        "n_dismissed": 0,
+        "first_revision_session": 15,
+        "discovery_session_hill": 15,
+        "discovery_session_interaction": null,
+        "total_experiments": 112
+      },
+      {
+        "seed": 45,
+        "scenario": "hill_and_interaction",
+        "y_opt": 6.4267491856153836,
+        "final_test_rmse": 0.4876824080615427,
+        "final_base_rmse": 0.4525214870903609,
+        "final_simple_regret": 6.112039491590338e-05,
+        "drift_rmse": 0.6924966632646202,
+        "true_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "final_active_edits": [
+          "interaction_x1_x2"
+        ],
+        "exact_mechanism_recovery": false,
+        "both_true_discovered": false,
+        "n_revisions": 1,
+        "n_alarms": 1,
+        "n_confirmed": 1,
+        "n_dismissed": 0,
+        "first_revision_session": 8,
+        "discovery_session_hill": null,
+        "discovery_session_interaction": 8,
+        "total_experiments": 112
+      },
+      {
+        "seed": 46,
+        "scenario": "hill_and_interaction",
+        "y_opt": 6.4267491856153836,
+        "final_test_rmse": 0.36029781267563027,
+        "final_base_rmse": 0.36601636171316065,
+        "final_simple_regret": 3.6726963443811655e-05,
+        "drift_rmse": 0.5227154274982934,
+        "true_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "final_active_edits": [
+          "hill_x1"
+        ],
+        "exact_mechanism_recovery": false,
+        "both_true_discovered": false,
+        "n_revisions": 1,
+        "n_alarms": 1,
+        "n_confirmed": 1,
+        "n_dismissed": 0,
+        "first_revision_session": 13,
+        "discovery_session_hill": 13,
+        "discovery_session_interaction": null,
+        "total_experiments": 112
+      }
+    ],
+    "Naive Gaussian (No Defense)": [
+      {
+        "seed": 42,
+        "scenario": "hill_and_interaction",
+        "y_opt": 6.4267491856153836,
+        "final_test_rmse": 0.5495965061771084,
+        "final_base_rmse": 0.4079575526069096,
+        "final_simple_regret": 0.00022700304694112106,
+        "drift_rmse": 0.7951298468236315,
+        "true_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "final_active_edits": [
+          "interaction_x1_x2",
+          "hill_x1"
+        ],
+        "exact_mechanism_recovery": true,
+        "both_true_discovered": true,
+        "n_revisions": 2,
+        "n_alarms": 2,
+        "n_confirmed": 0,
+        "n_dismissed": 0,
+        "first_revision_session": 6,
+        "discovery_session_hill": 13,
+        "discovery_session_interaction": 6,
+        "total_experiments": 112
+      },
+      {
+        "seed": 43,
+        "scenario": "hill_and_interaction",
+        "y_opt": 6.4267491856153836,
+        "final_test_rmse": 0.501855189844495,
+        "final_base_rmse": 0.2647871843890265,
+        "final_simple_regret": 0.00018266047746529068,
+        "drift_rmse": 0.7724232730723171,
+        "true_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "final_active_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "exact_mechanism_recovery": true,
+        "both_true_discovered": true,
+        "n_revisions": 2,
+        "n_alarms": 2,
+        "n_confirmed": 0,
+        "n_dismissed": 0,
+        "first_revision_session": 3,
+        "discovery_session_hill": 3,
+        "discovery_session_interaction": 8,
+        "total_experiments": 112
+      },
+      {
+        "seed": 44,
+        "scenario": "hill_and_interaction",
+        "y_opt": 6.4267491856153836,
+        "final_test_rmse": 0.46676479296728857,
+        "final_base_rmse": 0.4246691889034032,
+        "final_simple_regret": 0.004985859045813612,
+        "drift_rmse": 0.5198852993393616,
+        "true_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "final_active_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "exact_mechanism_recovery": true,
+        "both_true_discovered": true,
+        "n_revisions": 2,
+        "n_alarms": 2,
+        "n_confirmed": 0,
+        "n_dismissed": 0,
+        "first_revision_session": 7,
+        "discovery_session_hill": 7,
+        "discovery_session_interaction": 18,
+        "total_experiments": 112
+      },
+      {
+        "seed": 45,
+        "scenario": "hill_and_interaction",
+        "y_opt": 6.4267491856153836,
+        "final_test_rmse": 0.7905030900289556,
+        "final_base_rmse": 0.2665940020158233,
+        "final_simple_regret": 0.00032725867478333726,
+        "drift_rmse": 0.6924966632646202,
+        "true_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "final_active_edits": [
+          "interaction_x1_x2",
+          "hill_x1"
+        ],
+        "exact_mechanism_recovery": true,
+        "both_true_discovered": true,
+        "n_revisions": 2,
+        "n_alarms": 2,
+        "n_confirmed": 0,
+        "n_dismissed": 0,
+        "first_revision_session": 5,
+        "discovery_session_hill": 11,
+        "discovery_session_interaction": 5,
+        "total_experiments": 112
+      },
+      {
+        "seed": 46,
+        "scenario": "hill_and_interaction",
+        "y_opt": 6.4267491856153836,
+        "final_test_rmse": 0.264159584597661,
+        "final_base_rmse": 0.23991837966826174,
+        "final_simple_regret": 0.0019852656095800114,
+        "drift_rmse": 0.5227154274982934,
+        "true_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "final_active_edits": [
+          "hill_x1",
+          "interaction_x1_x2"
+        ],
+        "exact_mechanism_recovery": true,
+        "both_true_discovered": true,
+        "n_revisions": 2,
+        "n_alarms": 2,
+        "n_confirmed": 0,
+        "n_dismissed": 0,
+        "first_revision_session": 3,
+        "discovery_session_hill": 3,
+        "discovery_session_interaction": 18,
+        "total_experiments": 112
+      }
+    ],
+    "Null Control (True=M0)": [
+      {
+        "seed": 42,
+        "scenario": "well_specified_null",
+        "y_opt": 4.228571428571429,
+        "final_test_rmse": 0.05053633281358745,
+        "final_base_rmse": 0.12414300204426337,
+        "final_simple_regret": 7.603270502531956e-05,
+        "drift_rmse": 0.05973274967306246,
+        "true_edits": [],
+        "final_active_edits": [],
+        "exact_mechanism_recovery": true,
+        "both_true_discovered": true,
+        "n_revisions": 0,
+        "n_alarms": 0,
+        "n_confirmed": 0,
+        "n_dismissed": 0,
+        "first_revision_session": null,
+        "discovery_session_hill": null,
+        "discovery_session_interaction": null,
+        "total_experiments": 112
+      },
+      {
+        "seed": 43,
+        "scenario": "well_specified_null",
+        "y_opt": 4.228571428571429,
+        "final_test_rmse": 0.05305955205292135,
+        "final_base_rmse": 0.07884069513065421,
+        "final_simple_regret": 0.0020370749592197868,
+        "drift_rmse": 0.04936996152678331,
+        "true_edits": [],
+        "final_active_edits": [],
+        "exact_mechanism_recovery": true,
+        "both_true_discovered": true,
+        "n_revisions": 0,
+        "n_alarms": 0,
+        "n_confirmed": 0,
+        "n_dismissed": 0,
+        "first_revision_session": null,
+        "discovery_session_hill": null,
+        "discovery_session_interaction": null,
+        "total_experiments": 112
+      },
+      {
+        "seed": 44,
+        "scenario": "well_specified_null",
+        "y_opt": 4.228571428571429,
+        "final_test_rmse": 0.04901217788109851,
+        "final_base_rmse": 0.07594632517633093,
+        "final_simple_regret": 0.008296740546425596,
+        "drift_rmse": 0.0687950557324743,
+        "true_edits": [],
+        "final_active_edits": [],
+        "exact_mechanism_recovery": true,
+        "both_true_discovered": true,
+        "n_revisions": 0,
+        "n_alarms": 0,
+        "n_confirmed": 0,
+        "n_dismissed": 0,
+        "first_revision_session": null,
+        "discovery_session_hill": null,
+        "discovery_session_interaction": null,
+        "total_experiments": 112
+      },
+      {
+        "seed": 45,
+        "scenario": "well_specified_null",
+        "y_opt": 4.228571428571429,
+        "final_test_rmse": 0.04253854749775152,
+        "final_base_rmse": 0.06334636022788395,
+        "final_simple_regret": 8.097717811761385e-05,
+        "drift_rmse": 0.0632929537448249,
+        "true_edits": [],
+        "final_active_edits": [],
+        "exact_mechanism_recovery": true,
+        "both_true_discovered": true,
+        "n_revisions": 0,
+        "n_alarms": 0,
+        "n_confirmed": 0,
+        "n_dismissed": 0,
+        "first_revision_session": null,
+        "discovery_session_hill": null,
+        "discovery_session_interaction": null,
+        "total_experiments": 112
+      },
+      {
+        "seed": 46,
+        "scenario": "well_specified_null",
+        "y_opt": 4.228571428571429,
+        "final_test_rmse": 0.06841524043393381,
+        "final_base_rmse": 1.1483903374239317,
+        "final_simple_regret": 0.0038588056334978305,
+        "drift_rmse": 0.055091256872582914,
+        "true_edits": [],
+        "final_active_edits": [],
+        "exact_mechanism_recovery": true,
+        "both_true_discovered": true,
+        "n_revisions": 0,
+        "n_alarms": 0,
+        "n_confirmed": 0,
+        "n_dismissed": 0,
+        "first_revision_session": null,
+        "discovery_session_hill": null,
+        "discovery_session_interaction": null,
+        "total_experiments": 112
+      }
+    ]
+  }
+}

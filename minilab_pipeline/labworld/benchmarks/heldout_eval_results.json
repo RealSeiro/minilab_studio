@@ -1,0 +1,68 @@
+{
+  "direct_arylation_nature2021": {
+    "Random": {
+      "mean_simple_regret": 0.2985,
+      "ci95_regret": 0.0319,
+      "mean_steps_to_top1pct": 10.0
+    },
+    "LabWorld_v4_Planner": {
+      "mean_simple_regret": 0.1324,
+      "ci95_regret": 0.0731,
+      "mean_steps_to_top1pct": 9.5
+    },
+    "Brain_Policy": {
+      "mean_simple_regret": 0.1045,
+      "ci95_regret": 0.1448,
+      "mean_steps_to_top1pct": 8.0
+    },
+    "Hybrid_Brain_WM": {
+      "mean_simple_regret": 0.1324,
+      "ci95_regret": 0.0731,
+      "mean_steps_to_top1pct": 9.5
+    }
+  },
+  "olympus_benzylation": {
+    "Random": {
+      "mean_simple_regret": 0.037,
+      "ci95_regret": 0.0,
+      "mean_steps_to_top1pct": 10.0
+    },
+    "LabWorld_v4_Planner": {
+      "mean_simple_regret": 0.0,
+      "ci95_regret": 0.0,
+      "mean_steps_to_top1pct": 9.5
+    },
+    "Brain_Policy": {
+      "mean_simple_regret": 0.037,
+      "ci95_regret": 0.0,
+      "mean_steps_to_top1pct": 10.0
+    },
+    "Hybrid_Brain_WM": {
+      "mean_simple_regret": 0.0,
+      "ci95_regret": 0.0,
+      "mean_steps_to_top1pct": 9.5
+    }
+  },
+  "olympus_fullerenes": {
+    "Random": {
+      "mean_simple_regret": 0.0232,
+      "ci95_regret": 0.0133,
+      "mean_steps_to_top1pct": 10.0
+    },
+    "LabWorld_v4_Planner": {
+      "mean_simple_regret": 0.0146,
+      "ci95_regret": 0.0,
+      "mean_steps_to_top1pct": 10.0
+    },
+    "Brain_Policy": {
+      "mean_simple_regret": 0.0258,
+      "ci95_regret": 0.0029,
+      "mean_steps_to_top1pct": 10.0
+    },
+    "Hybrid_Brain_WM": {
+      "mean_simple_regret": 0.0276,
+      "ci95_regret": 0.0181,
+      "mean_steps_to_top1pct": 10.0
+    }
+  }
+}

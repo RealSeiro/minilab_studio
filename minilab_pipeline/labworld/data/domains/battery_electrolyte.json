@@ -1,0 +1,78 @@
+{
+  "domain_id": "battery_electrolyte",
+  "name": "Li-Ion Battery Electrolyte Formulation",
+  "version": 1,
+  "description": "High-conductivity LiPF6 / EC / EMC electrolyte optimization with SEI additive.",
+  "variables": [
+    {
+      "name": "Salt_Conc",
+      "kind": "continuous",
+      "low": 0.3,
+      "high": 2.5,
+      "choices": [],
+      "unit": "M",
+      "description": "LiPF6 salt molarity (viscosity penalty at high conc)",
+      "expected_direction": "optimum",
+      "default": 1.2
+    },
+    {
+      "name": "Additive_Wt",
+      "kind": "continuous",
+      "low": 0.0,
+      "high": 10.0,
+      "choices": [],
+      "unit": "wt%",
+      "description": "FEC/VC cooperative SEI additive",
+      "expected_direction": "saturation",
+      "default": 3.0
+    },
+    {
+      "name": "EC_Fraction",
+      "kind": "continuous",
+      "low": 0.1,
+      "high": 0.7,
+      "choices": [],
+      "unit": "vol",
+      "description": "Ethylene carbonate volume fraction",
+      "expected_direction": "positive",
+      "default": 0.35
+    }
+  ],
+  "objectives": [
+    {
+      "name": "Ionic_Conductivity",
+      "direction": "maximize",
+      "target_value": null,
+      "unit": "mS/cm",
+      "range_low": 0.0,
+      "range_high": 15.0,
+      "weight": 1.0
+    }
+  ],
+  "constraints": [
+    {
+      "name": "salt_ec_viscosity_cap",
+      "kind": "linear_inequality",
+      "coefficients": {
+        "Salt_Conc": 0.5,
+        "EC_Fraction": 1.0
+      },
+      "rhs": 1.75,
+      "forbidden": {},
+      "description": "Avoid excessive viscosity (0.5*Salt_Conc + EC_Fraction <= 1.75)."
+    }
+  ],
+  "safety_limits": [
+    {
+      "variable": "Salt_Conc",
+      "min_safe": 0.1,
+      "max_safe": 2.8,
+      "message": "High LiPF6 concentration HF risk",
+      "severity": "warn"
+    }
+  ],
+  "metadata": {
+    "is_example": true,
+    "has_simulator": true
+  }
+}
