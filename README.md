@@ -1,107 +1,93 @@
 # minilab_studio
 
-자율실험실(Self-Driving Lab) 프로젝트를 프로토타입에서 전체 파이프라인까지 한곳에 모아둔 저장소입니다.  
-목적과 단계가 다른 두 개의 서브 프로젝트가 들어 있습니다.
+Autonomous laboratory (Self-Driving Lab) prototypes developed independently and consolidated into a single repository for review. The two sub-projects address distinct stages of closed-loop experimentation:
 
-| 폴더 | 한 줄 요약 | 핵심 구성 | 상세 문서 |
+| Sub-Project | Goal | Core Components | Details |
 |---|---|---|---|
-| **[`minilab_pipeline/`](minilab_pipeline/)** | 자연어 대화부터 가상 리허설, 사람 승인, PyLabRobot 실행, 온라인 보정까지 이어지는 **범용 자율실험실 풀 파이프라인** | `Qwen/Qwen3.5-4B` Multi-LoRA(SFT + Multi-Turn DAPO RL), `PFN-v3` + 5-세계관 World Model, 온라인 Conformal CI90, 임베드 PyLabRobot 96-well 뷰어 | [`minilab_pipeline/README.md`](minilab_pipeline/README.md) |
-| **[`minilab_mvp/`](minilab_mvp/)** | 불완전한 초기 물리 모델이 소수의 실제 실험만으로 스스로 결함을 검증하고 구조를 고치는 **자가 진화형 가상실험실 Phase 1 프로토타입** | Base Physics(Edit Grammar), Student-t Residual GP, Drift Filter, 상시 유효 순차 증거($E_{j,n}$), Replication Gate | [`minilab_mvp/README.md`](minilab_mvp/README.md) |
+| **[`minilab_pipeline/`](minilab_pipeline/)** | **Domain-Agnostic SDL Pipeline** — natural-language copilot, virtual rehearsal, human approval gate, and robot simulation execution | `DomainSpecV2`, 5-World Ensemble (`PFN-v3` + ARD-GP + ExtraTrees + Mechanistic + Prior), Online Conformal CI90, `Qwen/Qwen3.5-4B` Dual-LoRA (SFT + Multi-Turn DAPO RL), PyLabRobot 96-well simulator | [`minilab_pipeline/README.md`](minilab_pipeline/README.md) |
+| **[`minilab_mvp/`](minilab_mvp/)** | **Noise-Resilient Self-Evolving Virtual Lab (Phase 1)** — separating missing physics from session drift and pipette outliers before revising equations | Reference Drift Filter, `Student-t` Variational EM Residual GP, Mixture-of-Start-Times E-Process ($E_{j,n}$), $2\times$ Replication Gate, Dual-Purpose Selector | [`minilab_mvp/README.md`](minilab_mvp/README.md) |
 
 ---
 
-## 1. `minilab_pipeline` — 범용 자율실험실 풀 파이프라인
+## 1. `minilab_pipeline` — Domain-Agnostic SDL Pipeline & 4B Brain
 
-실험 도메인이 바뀔 때마다 코드를 새로 짜지 않도록 변수(연속·정수·범주·SMILES), 목적함수, 제약조건을 `DomainSpecV2` JSON 하나로 분리했습니다. 두뇌(`Qwen/Qwen3.5-4B` Dual-LoRA)가 자연어 요청을 도구 호출로 바꾸고, 가상실험실(5-세계관 World Model + `PFN-v3`)에서 먼저 리허설과 신뢰구간을 계산한 뒤, 연구자가 승인 버튼을 눌러야만 실제 로봇이나 벤치 실험으로 넘어갑니다.
+### Architectural Rationale
+* **Schema-Driven Mixed Representation (`DomainSpecV2` & `InContextLabPFNv3`):** Separates continuous, integer, categorical, and SMILES variables into declarative JSON specs so new experimental domains require zero code changes. Uses explicit validity masks (`cont_mask`, `cat_mask`) to distinguish missing values from `0.0`, per-context Z-score standardization to eliminate target-scale bias across domains, and $K=3$ random categorical ID permutations at inference to remove token-index ordering bias.
+* **5-World Ensemble & Finite-Sample Conformal CI90:** Combines `Prior` (with a local conflict gate), `PFN-v3`, `ARD Matérn-5/2 GP`, `ExtraTrees`, and `Crystallized Mechanistic` models. Because different experts activate at different sample counts ($N \ge 0, 1, 5, 6, 12$), weights are computed from exponentially decayed per-step log-likelihood ($\gamma = 0.90$) rather than raw cumulative sums, then calibrated via recent nonconformity scores ($|y - \mu| / \sigma$) to keep empirical coverage near 90%.
+* **Dual-LoRA `Qwen3.5-4B` & Human Approval Gate:** Separates fast tool translation (`LoRA[chat_tools]`, `enable_thinking=False`) from multi-step experimental hypothesis generation (`LoRA[proposer_rl]`, `enable_thinking=True`) on a shared 4B backbone to prevent reasoning-mode interference. The proposer is trained via Structured-CoT SFT followed by $\gamma=0.85$ Multi-Turn DAPO RL on a 50:50 semantic / counter-intuitive domain curriculum (using chunked selective token log-probs to fit 248K-vocab training on T4 GPUs). Every physical action (`PyLabRobot` simulator viewer, Bench SOP, SiLA 2) is gated behind explicit human approval (`PendingApproval`).
 
-![minilab_pipeline 전체 아키텍처](minilab_pipeline/docs/images/architecture_minilab_pipeline.png)
+### Benchmark Summary & Honest Failure Analysis
+* **World Model (`PFN-v3` 10k-step GPU pre-training, 10 real chemical datasets, `N=20`, 3 seeds):** Achieved **87.0% mean Conformal CI90 coverage** (target 85–95%) and lower simple regret than Random on **6/10 datasets** (`direct_arylation_nature2021`: `10.78` vs `19.96`; `olympus_benzylation`: `0.00` vs `0.20`; `olympus_snar`: `0.00` vs `0.04`). On low-dimensional smooth surfaces, standalone ARD-GP still achieves slightly lower point RMSE (`8/10`), and overly aggressive exploration weights in `acquisition.py` caused higher regret on `olympus_hplc` and `olympus_p3ht` within a 15-step budget. *(Note: `labworld/benchmarks/report.md` preserves the earlier CPU-bootstrapped 160-step baseline log.)*
+* **Multi-Turn DAPO RL Sequential Evaluation (`n_init=5, budget=10, seeds=2`):**
 
-### 실제 웹 UI 화면
-
-1. **자연어 코파일럿 · 가상 리허설 · 사람 승인 게이트**: 채팅으로 실행을 요청하면 바로 돌리지 않고 예측값·90% 신뢰구간·제약 위험도를 먼저 계산해 승인 카드를 띄웁니다.
-![리허설 및 승인 화면](minilab_pipeline/docs/images/01_rehearsal_approval.jpg)
-
-2. **내장 PyLabRobot 96-Well 라이브 덱 & 프로토콜 코드**: 승인이 떨어지면 페이지 안에 임베드된 PyLabRobot 뷰어에서 팁 픽업·분주 과정을 확인하고, 생성된 Python 로봇 코드를 그대로 볼 수 있습니다.
-![PyLabRobot 덱 및 코드](minilab_pipeline/docs/images/02_robot_pylabrobot.jpg)
-
-3. **데이터 이력 · Conformal 보정 · 감사 로그**: 목적함수별 `Conformal z` / `CI90 Coverage`, SQLite 실험 이력(`robot` / `human` / `sim`), 승인·실행 감사 로그를 한 화면에서 관리합니다.
-![데이터 이력 및 감사 로그](minilab_pipeline/docs/images/03_data_honesty_audit.jpg)
-
-### 주요 벤치마크 요약
-
-- **World Model (`PFN-v3` 10k steps GPU 사전학습, 공개 실데이터 10종, `N=20`)**: 10종 평균 Conformal CI90 커버리지 **87.0%** (목표 85~95%), `olympus_hplc`·`olympus_p3ht` 최저 RMSE, 6/10 데이터셋에서 Random 대비 낮은 Regret 기록 ([전체 리포트](minilab_pipeline/labworld/benchmarks/report.md)).
-- **`Qwen/Qwen3.5-4B` Multi-Turn DAPO RL 실데이터 순차 평가 (`n_init=5, budget=10, seeds=2`)**:
-
-| 실제 데이터셋 | `Random` | `LabWorld_v4_Planner` | **`Brain_Policy` (Qwen3.5-4B RL)** | **`Hybrid_Brain_WM`** |
+| Real Dataset | `Random` | `LabWorld_v4_Planner` | **`Brain_Policy` (Qwen3.5-4B RL)** | **`Hybrid_Brain_WM`** |
 |---|---:|---:|---:|---:|
-| `direct_arylation_nature2021` | 0.2985 | 0.1324 | **0.1045 (1위, 8.0 steps)** | 0.1324 |
-| `olympus_benzylation` | 0.0370 | **0.0000** | 0.0370 | **0.0000 (1위)** |
-| `olympus_fullerenes` | 0.0232 | **0.0146 (1위)** | 0.0258 | 0.0276 |
+| `direct_arylation_nature2021` | 0.2985 (10.0 steps) | 0.1324 (9.5 steps) | **0.1045 (8.0 steps)** | 0.1324 (9.5 steps) |
+| `olympus_benzylation` | 0.0370 (10.0 steps) | **0.0000** (9.5 steps) | 0.0370 (10.0 steps) | **0.0000** (9.5 steps) |
+| `olympus_fullerenes` | 0.0232 (10.0 steps) | **0.0146** (10.0 steps) | 0.0258 (10.0 steps) | 0.0276 (10.0 steps) |
 
-### 학습된 모델 체크포인트 (Hugging Face Public)
+* **Diagnosed Limitations:** (1) On `direct_arylation_nature2021`, `Brain_Policy` reduced mean regret by 65% over Random, though `seeds=2` leaves wide variance ($\pm 0.1448$); (2) `Hybrid_Brain_WM` degenerated to `LabWorld_v4_Planner` because `refine_around_seeds()` retained 72 local candidates without ranking priority for the LLM-proposed seed; (3) In Kaggle RL `Seg 5`, valid JSON rate dropped from 100% to 33.3% due to `<think>` truncation on high-dimensional constraint domains.
 
-- Proposer RL v2 (`Qwen/Qwen3.5-4B`): https://huggingface.co/suwonkim12345/minilab_full_pipeline-qwen3.5-4b-proposer-rl
-- Chat Tools SFT (`Qwen/Qwen3.5-4B`): https://huggingface.co/suwonkim12345/minilab_full_pipeline-qwen3.5-4b-chat-tools
-- World Model (`InContextLabPFNv3`): https://huggingface.co/suwonkim12345/minilab_full_pipeline-pfn-v3
-
----
-
-## 2. `minilab_mvp` — 자가 진화형 가상실험실 (Phase 1)
-
-`minilab_pipeline`의 바탕이 된 초기 프로토타입입니다. 현실 실험실에 끼어드는 Heavy-tailed 이상치(5~10%)와 세션 드리프트 때문에 물리 모델이 망가지지 않도록 **Fast Loop**(기준 시료 드리프트 차감 + Student-t Residual GP)과 **Slow Loop**(상시 유효 순차 증거 $E_{j,n}$ + 강제 반복 실험 Replication Gate)를 분리해 검증했습니다.
-
-![minilab_mvp 전체 아키텍처](minilab_mvp/docs/images/architecture_minilab_mvp.png)
-
-| 베이스라인 비교 | 단일 실행 진단 트레이스 |
-|---|---|
-| ![Baseline Comparison](minilab_mvp/results/baseline_comparison.png) | ![Single Run Diagnostics](minilab_mvp/results/single_run_diagnostics.png) |
-
-세부 수식과 기술 배경은 [`minilab_mvp/SPEC.md`](minilab_mvp/SPEC.md)와 [`minilab_mvp/LabWorld_Technical_Overview.pdf`](minilab_mvp/LabWorld_Technical_Overview.pdf)에서 확인할 수 있습니다.
+### Public Model Checkpoints (Hugging Face)
+* **Proposer RL v2 (`Qwen/Qwen3.5-4B`):** https://huggingface.co/suwonkim12345/minilab_full_pipeline-qwen3.5-4b-proposer-rl
+* **Chat Tools SFT (`Qwen/Qwen3.5-4B`):** https://huggingface.co/suwonkim12345/minilab_full_pipeline-qwen3.5-4b-chat-tools
+* **World Model (`InContextLabPFNv3`):** https://huggingface.co/suwonkim12345/minilab_full_pipeline-pfn-v3
 
 ---
 
-## 빠른 실행
+## 2. `minilab_mvp` — Noise-Resilient Self-Evolving Virtual Lab (Phase 1)
 
-원하는 서브 프로젝트 폴더로 들어가서 바로 실행하면 됩니다.
+### Architectural Rationale
+In wet-lab execution, raw observations conflate missing physics with session-level drift and heavy-tailed pipette errors:
+$$y_{\text{raw},t}(x) = f_{\text{base}}(x) + f_{\text{hidden}}(x) + b_t + \epsilon_t + \eta_t$$
 
-### `minilab_pipeline` 실행
+* **Reference-Based Session Drift Filter:** Measures a known reference condition ($x_{\text{ref}}$) twice at the start of each session. If $|d_1 - d_2| > 4\sigma\sqrt{2}$, a single-shot outlier is detected and rejected against a 5-session linear drift extrapolation before subtracting $\hat{b}_t$.
+* **Fast Loop (`Student-t` Variational EM Residual GP) & Dual-Purpose Selector:** Keeps $f_{\text{base}}$ frozen and models residuals with a heavy-tailed `Student-t` likelihood. Uses MAD initialization and alternating Variational EM (updating precision weights $\lambda_i$ and kernel hyperparameters separately) to prevent signal collapse ($\lambda_i \to 0$ on true physical structure). Real experimental slots are split between **Optimization** (anchored on posterior-mean incumbent rather than noisy raw maxima) and **Falsification** (targeting high disagreement across candidate symbolic edits).
+* **Slow Loop (Mixture-of-Start-Times E-Process & Replication Gate):** Computes an anytime-valid sequential E-process $E_{j,n}$ with telescoping suffix weights $1/((r+1)(r+2))$ so early small-sample interpolation debt does not mask late-emerging physical discrepancies. Crossing $E_{j,n} \ge 1/\alpha$ triggers mandatory $2\times$ replication at the suspect condition; only reproduced discrepancies permanently append a symbolic term via BIC and reset the residual GP.
+
+### 5-Seed Ablation Summary (`[0,1]^3`, 25 Sessions, 8% Outliers + Drift)
+Evaluated with two hidden mechanisms (cooperative Hill saturation + high-temperature thermal degradation) under strict target isolation:
+
+| Condition (5 Seeds) | Test RMSE | Final Regret | Structure Recovery | Spurious Revision Rate |
+|---|---:|---:|---:|---:|
+| **Full Self-Evolving Lab** | **0.044 ± 0.004** | 0.001 ± 0.001 | **80% (4/5)** | **0% (0/5)** |
+| Fast Loop Only (No Revision) | 0.091 ± 0.010 | 0.004 ± 0.004 | 0% (0/5) | 0% (0/5) |
+| No Falsification (Opt Only) | 0.635 ± 0.113 | 0.000 ± 0.000 | 0% (0/5) | 0% (0/5) |
+| No Drift Filter | 0.505 ± 0.056 | 0.000 ± 0.000 | 0% (0/5) | 0% (0/5) |
+| Naive Gaussian (No Defense) | 0.515 ± 0.076 | 0.002 ± 0.001 | 20% (1/5) | **80% (4/5)** |
+| Null Control (`True = M_0`) | 0.053 ± 0.004 | 0.003 ± 0.001 | 100% intact | **0% (0/5)** |
+
+---
+
+## Quick Start
+
+### 1. Run `minilab_pipeline` (Local Fallback Parser + World Model v4)
 ```bash
 cd minilab_pipeline
 pip install -r requirements.txt
-
-# GPU 서버 없이도 로컬 규칙 파서 + World Model v4로 바로 실행 가능
 python -W ignore -m uvicorn labworld.web.server:app --host 127.0.0.1 --port 8000
 ```
 
-### `minilab_mvp` 실행
+### 2. Run `minilab_mvp` (Closed-Loop & 5-Seed Ablation)
 ```bash
 cd minilab_mvp
 pip install -r requirements.txt
-
-# 메인 폐루프 / 베이스라인 비교 / 웹 UI
 python scripts/run_loop.py
 python scripts/evaluate_baselines.py
-python -m uvicorn web.server:app --host 127.0.0.1 --port 8000
 ```
 
 ---
 
-## 저장소 구조
+## Repository Structure
 
 ```text
 minilab_studio/
 ├── README.md
-├── .gitignore
-├── minilab_pipeline/       # 범용 자율실험실 풀 파이프라인 (v4)
-│   ├── README.md
-│   ├── requirements.txt
-│   ├── docs/images/        # 아키텍처 도식화 + 웹 UI 스크린샷 3장
+├── minilab_pipeline/       # Domain-agnostic SDL pipeline (DomainSpecV2, PFN-v3, Dual-LoRA, PyLabRobot)
 │   ├── labworld/           # domain, world_model, brain, execution, rl, benchmarks, web, weights, tests
-│   └── notebooks/          # Colab GPU 학습/서빙 노트북 (01~04)
-└── minilab_mvp/            # 자가 진화형 가상실험실 프로토타입 (Phase 1)
-    ├── README.md
-    ├── SPEC.md
-    ├── LabWorld_Technical_Overview.pdf
-    ├── docs/images/        # Phase 1 아키텍처 도식화
+│   └── notebooks/          # Colab/Kaggle GPU training & vLLM Multi-LoRA serving notebooks (01–04)
+└── minilab_mvp/            # Self-evolving virtual lab prototype (Phase 1)
     ├── agent/ configs/ data/ env/ evolution/ models/ results/ scripts/ tests/ web/
+    ├── SPEC.md
+    └── LabWorld_Technical_Overview.pdf
 ```
